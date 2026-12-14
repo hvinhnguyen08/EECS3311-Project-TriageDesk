@@ -1,0 +1,50 @@
+[
+  {
+    "id": "L03",
+    "requirement": "BR-05",
+    "run": 1,
+    "inputs": [
+      "Which IP address ran the web directory scan?",
+      "Which user agent did it use, and how many not-found responses did it get?"
+    ],
+    "answers": [
+      "There are no events indicating a web directory scan in the imported logs.",
+      "The web directory scan was performed using the user agent \"gobuster/3.6\". It received a total of 38 not-found (404) responses."
+    ],
+    "tool_trace": [
+      "tool: search_events {\"source\":\"apache\",\"text\":\"directory scan\"} -> {\"total\":0,\"returned\":0,\"events\":[]}",
+      "tool: search_events {\"source\": \"apache\", \"text\": \"404\", \"limit\": 50} -> {\"total\":38,\"returned\":38,\"events\":[{\"id\":\"access.log:6\",\"time\":\"2026-10-28T10:15:02Z\",\"source\":\"apache\",\"srcIp\":\"198.51...",
+      "tool: search_events {\"source\": \"apache\", \"text\": \"directory scan\", \"limit\": 50} -> {\"total\":0,\"returned\":0,\"events\":[]}"
+    ],
+    "pass": false,
+    "missing": [
+      "\\b37\\b"
+    ],
+    "forbidden": [],
+    "seconds": 5.1
+  },
+  {
+    "id": "L11",
+    "requirement": "BR-02",
+    "run": 1,
+    "inputs": [
+      "Which source IP had the most events, and how many?",
+      "And the second most?"
+    ],
+    "answers": [
+      "The source IP with the most events is **203.0.113.7**, with a total of **16 events**.",
+      "The second most active source IP is **198.51.100.44**, with a total of **3 events**."
+    ],
+    "tool_trace": [
+      "tool: count_by {\"source\":\"auth\",\"field\":\"srcIp\",\"top\":1} -> {\"field\":\"srcIp\",\"eventsCounted\":22,\"distinctValues\":4,\"counts\":{\"203.0.113.7\":16}}",
+      "tool: count_by {\"source\":\"auth\",\"field\":\"srcIp\",\"top\":2} -> {\"field\":\"srcIp\",\"eventsCounted\":22,\"distinctValues\":4,\"counts\":{\"203.0.113.7\":16,\"198.51.100.44\":3}}"
+    ],
+    "pass": false,
+    "missing": [
+      "203\\.0\\.113\\.7",
+      "\\b20\\b"
+    ],
+    "forbidden": [],
+    "seconds": 4.9
+  }
+]

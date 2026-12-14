@@ -138,6 +138,9 @@ public final class EvalMain {
                 var result = assistant.chat(history, question, trace == null ? AgentObserver.NONE : trace);
                 answer = result.stoppedEarly() ? "Incomplete: " + result.text() : result.text();
                 answered = true;
+                for (String step : result.toolTrace()) {
+                    diagnostics.println("tool: " + step);
+                }
             } catch (LlmException error) {
                 diagnostics.println("Model call failed: " + describe(error));
                 answer = "I could not get a response from the language model.";
