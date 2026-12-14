@@ -36,7 +36,9 @@ import picocli.CommandLine.Spec;
  * SocAssistant facade and prints the result. Each run is a new process, so the
  * facade loads the events and cases saved in the data folder.
  */
-@Command(name = "triagedesk", mixinStandardHelpOptions = true, version = "TriageDesk 0.1.0",
+// scope = INHERIT gives every subcommand -h/--help (and -V), so "triagedesk COMMAND --help" works.
+@Command(name = "triagedesk", mixinStandardHelpOptions = true, scope = CommandLine.ScopeType.INHERIT,
+        version = "TriageDesk 0.1.0",
         description = "AI assistant for SOC alert triage and log analysis.")
 public class TriageDeskCli implements Runnable {
 
