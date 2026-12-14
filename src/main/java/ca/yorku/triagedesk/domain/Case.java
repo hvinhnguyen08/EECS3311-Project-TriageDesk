@@ -72,6 +72,9 @@ public class Case {
         if (s.findings() == null || s.findings().isEmpty()) {
             throw new IllegalArgumentException("A case needs at least one finding");
         }
+        if (s.findings().stream().anyMatch(Objects::isNull)) { // List.of(...).contains(null) would throw
+            throw new IllegalArgumentException("A case cannot contain an empty finding");
+        }
         this.findings.addAll(s.findings());
         this.iocs = s.iocs() == null ? List.of() : List.copyOf(s.iocs());
         this.techniques = s.techniques() == null ? List.of() : List.copyOf(s.techniques());
