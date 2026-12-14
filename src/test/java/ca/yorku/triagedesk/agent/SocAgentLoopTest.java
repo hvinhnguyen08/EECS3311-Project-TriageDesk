@@ -52,6 +52,10 @@ class SocAgentLoopTest {
                 "For reputation questions, call lookup_ioc before answering",
                 "say the reputation score is unavailable. Never invent a score.",
                 "Decline only clearly unrelated requests",
+                "check list_cases/get_case first",
+                "A text search that finds nothing does not mean the activity did not happen",
+                "Use only the filters the question asks for",
+                "reuse that IP, account, host or case as a filter",
                 "Imported data: sample events")) {
             assertTrue(prompt.contains(rule), () -> "Chat prompt is missing: " + rule);
         }
