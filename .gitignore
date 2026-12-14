@@ -18,3 +18,9 @@ demo-data/
 .vscode/
 .DS_Store
 __MACOSX/
+
+# Claude Code worktrees and local settings
+.claude/
+
+# KUMA local runner environment and raw runner output
+kuma/.venv/
