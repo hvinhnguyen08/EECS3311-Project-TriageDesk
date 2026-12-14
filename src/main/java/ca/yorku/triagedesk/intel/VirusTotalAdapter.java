@@ -8,6 +8,7 @@ import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.Base64;
 
 /**
@@ -26,6 +27,10 @@ public class VirusTotalAdapter extends RestIntelAdapter {
 
     VirusTotalAdapter(String baseUrl, String apiKey, HttpClient http) {
         super(baseUrl, apiKey, http);
+    }
+
+    VirusTotalAdapter(String baseUrl, String apiKey, HttpClient http, Duration timeout) {
+        super(baseUrl, apiKey, http, timeout);
     }
 
     @Override

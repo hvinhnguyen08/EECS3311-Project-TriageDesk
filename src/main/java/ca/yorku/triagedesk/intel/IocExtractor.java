@@ -81,17 +81,23 @@ public final class IocExtractor {
         throw new IllegalArgumentException("Not an IPv4 address, URL, domain or MD5/SHA-1/SHA-256 hash: " + value);
     }
 
-    /** Private, loopback, link-local and carrier-grade NAT addresses are never sent to external services. */
+    /**
+     * Private, loopback, link-local, carrier-grade NAT, multicast and reserved addresses (0.0.0.0/8,
+     * 240.0.0.0/4 including the broadcast address) are never sent to external services: they
+     * are not routed on the internet, so a lookup would only use up the rate limit.
+     */
     public static boolean isPrivateIp(String ip) {
-        if (!IPV4.matcher(ip).matches()) {
+        if (ip == null || !IPV4.matcher(ip).matches()) {
             return false;
         }
         try {
             InetAddress a = InetAddress.getByName(ip);  // a literal address: no DNS lookup
             byte[] b = a.getAddress();
-            boolean cgnat = (b[0] & 0xff) == 100 && (b[1] & 0xc0) == 64;
+            int first = b[0] & 0xff;
+            boolean cgnat = first == 100 && (b[1] & 0xc0) == 64;
+            boolean reserved = first == 0 || first >= 240;
             return a.isSiteLocalAddress() || a.isLoopbackAddress() || a.isLinkLocalAddress()
-                    || a.isAnyLocalAddress() || a.isMulticastAddress() || cgnat;
+                    || a.isAnyLocalAddress() || a.isMulticastAddress() || cgnat || reserved;
         } catch (UnknownHostException e) {
             return false;
         }

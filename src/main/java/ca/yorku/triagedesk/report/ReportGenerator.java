@@ -189,12 +189,17 @@ public class ReportGenerator {
         return values.isEmpty() ? "-" : String.join(", ", values);
     }
 
-    /** A table cell: no line breaks, pipes escaped. */
+    /**
+     * A table cell: no line breaks; backslashes, pipes and asterisks escaped, so log text is
+     * shown literally (an unescaped backslash before a pipe would split the row, and asterisks
+     * in paths such as "/*.php" would turn into emphasis).
+     */
     static String cell(String s) {
         if (s == null || s.isBlank()) {
             return "-";
         }
-        return s.replace("\r", " ").replace("\n", " ").replace("|", "\\|").strip();
+        return s.replace("\r", " ").replace("\n", " ").strip()
+                .replace("\\", "\\\\").replace("|", "\\|").replace("*", "\\*");
     }
 
     private static String inline(String s) {

@@ -22,8 +22,14 @@ public abstract class RestIntelAdapter implements ThreatIntelProvider {
     protected final String baseUrl;
     protected final String apiKey;
     private final HttpClient http;
+    private final Duration timeout;
 
     protected RestIntelAdapter(String baseUrl, String apiKey, HttpClient http) {
+        this(baseUrl, apiKey, http, TIMEOUT);
+    }
+
+    /** @param timeout how long one request may take (the tests use a short one) */
+    protected RestIntelAdapter(String baseUrl, String apiKey, HttpClient http, Duration timeout) {
         String base = Objects.requireNonNull(baseUrl, "baseUrl").strip();
         while (base.endsWith("/")) {
             base = base.substring(0, base.length() - 1);
@@ -31,6 +37,7 @@ public abstract class RestIntelAdapter implements ThreatIntelProvider {
         this.baseUrl = base;
         this.apiKey = Objects.requireNonNull(apiKey, "apiKey");
         this.http = http;
+        this.timeout = Objects.requireNonNull(timeout, "timeout");
     }
 
     @Override
@@ -42,7 +49,7 @@ public abstract class RestIntelAdapter implements ThreatIntelProvider {
         try {
             response = http.send(buildRequest(type, value), HttpResponse.BodyHandlers.ofString());
         } catch (HttpTimeoutException e) {
-            throw new ThreatIntelException("timeout after " + TIMEOUT.toSeconds() + " s", e);
+            throw new ThreatIntelException("timeout after " + describe(timeout), e);
         } catch (IOException e) {
             throw new ThreatIntelException("could not reach the service (" + e.getClass().getSimpleName() + ")", e);
         } catch (InterruptedException e) {
@@ -82,7 +89,11 @@ public abstract class RestIntelAdapter implements ThreatIntelProvider {
 
     /** A GET request with the standard timeout and JSON Accept header. */
     protected HttpRequest.Builder get(String url) {
-        return HttpRequest.newBuilder(URI.create(url)).timeout(TIMEOUT).header("Accept", "application/json").GET();
+        return HttpRequest.newBuilder(URI.create(url)).timeout(timeout).header("Accept", "application/json").GET();
+    }
+
+    private static String describe(Duration d) {
+        return d.toMillis() % 1000 == 0 ? d.toSeconds() + " s" : d.toMillis() + " ms";
     }
 
     protected static HttpClient defaultClient() {
