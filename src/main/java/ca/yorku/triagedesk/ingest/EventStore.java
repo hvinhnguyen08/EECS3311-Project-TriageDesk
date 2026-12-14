@@ -41,7 +41,7 @@ public class EventStore {
     public static final Set<String> FIELDS = Set.of("batchId", "source", "host", "user", "srcIp", "category", "ruleId");
 
     /** Search criteria that are not plain field matches. */
-    public static final Set<String> SPECIAL_CRITERIA = Set.of("text", "since", "until", "minLevel");
+    public static final Set<String> SPECIAL_CRITERIA = Set.of("text", "since", "until", "minLevel", "status");
 
     private final List<SecurityEvent> events = new ArrayList<>();
     private final Path dataDir;
@@ -121,7 +121,8 @@ public class EventStore {
     /**
      * Returns the events matching every criterion. Keys are the names in {@link #FIELDS}
      * (case-insensitive exact match), "text" (substring of the message), "since"/"until"
-     * (ISO-8601 times) or "minLevel" (minimum Wazuh rule level). Blank values are ignored.
+     * (ISO-8601 times), "minLevel" (minimum Wazuh rule level) or "status" (exact HTTP status code
+     * of a web request). Blank values are ignored.
      *
      * @throws IllegalArgumentException for an unknown key or an invalid value
      */
@@ -196,6 +197,7 @@ public class EventStore {
                     Instant until = parseTime(key, value);
                     yield e -> !e.timestamp().isAfter(until);
                 }
+                case "status" -> e -> value.equals(e.attribute("status"));
                 case "minLevel" -> {
                     int min = parseLevel(value);
                     yield e -> e.ruleLevel() >= min;

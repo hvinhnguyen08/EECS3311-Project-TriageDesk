@@ -24,7 +24,8 @@ final class EventToolSupport {
         ObjectNode schema = Json.mapper().createObjectNode();
         schema.put("type", "object");
         ObjectNode p = schema.putObject("properties");
-        string(p, "batchId", "Imported file name, for example auth.log");
+        string(p, "batchId", "Imported file name, for example auth.log. Only set it (or source) when the user asks"
+                + " about one file; questions about 'the data' or 'the most events' cover all files");
         ArrayNode sources = string(p, "source", "Log format").putArray("enum");
         sources.add("wazuh").add("auth").add("apache");
         string(p, "host", "Host name, for example web01");
@@ -40,6 +41,8 @@ final class EventToolSupport {
         string(p, "since", "Only events at or after this ISO-8601 time, for example 2026-10-28T09:00:00Z");
         string(p, "until", "Only events at or before this ISO-8601 time");
         integer(p, "minLevel", "Minimum Wazuh rule level");
+        string(p, "status", "HTTP status code of a web request, for example 404 (exact match; use this, not text,"
+                + " to count or find responses by status)");
         return schema;
     }
 
