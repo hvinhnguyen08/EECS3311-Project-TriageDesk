@@ -6,7 +6,7 @@ TriageDesk imports Wazuh alerts and raw logs (Linux auth.log, Apache/Nginx acces
 
 Stack: Java 21, Maven, JavaFX (GUI), picocli (CLI), an OpenAI-compatible LLM (OpenAI, Groq, OpenRouter, or a local Ollama model).
 
-## Stage 2: implementation (in progress)
+## Implementation (Stages 2 and 3)
 
 ### Prerequisites
 
@@ -48,29 +48,74 @@ mvn package
 | `mvn test -Dgui.snapshots=true` | also runs the 3 GUI snapshot tests, which render every screen with sample data (skipped by default; needs a display) | `target/gui-snapshots/*.png` |
 | `mvn test -Dtest=CaseManagerTest` | runs one test class (`-Dtest=Class#method` for one test) | |
 
-Agent behaviour tests (Part B of Stage 3) run through KUMA from the `kuma/` folder; their setup is described there once it is added.
+Agent behaviour is evaluated separately with KUMA (see "Stage 3: agent evaluation with KUMA" below).
 
-Baseline before Stage 3 testing (Nov 20, 2026, `mvn verify`): **202 tests in 39 classes, 0 failures, 0 errors, 3 skipped** (the GUI snapshot tests). Coverage:
+**Current results (Dec 14, 2026, `mvn verify`): 1243 tests (553 test methods, many parameterised) in 70 test classes, 0 failures, 0 errors, 3 skipped** (the GUI snapshot tests). Baseline before Stage 3: 202 tests. The Stage 3 tests add boundary, invalid-input and error cases per component (parsers, event store, detectors, the full case state matrix, case grouping and persistence, IOC extraction, threat-intel HTTP errors against a local fake server, ATT&CK mapping, report escaping, configuration, the agent's safeguards, the KUMA evaluation session) and an end-to-end CLI test that replays the whole workflow in a temporary data folder. 16 defects found by these tests were fixed; they are listed in `CHANGES.md` (D1-D16).
 
 | Package | Line coverage | Branch coverage |
 |---|---|---|
-| agent | 94% (546/580) | 81% (232/286) |
-| attack | 95% (55/58) | 89% (25/28) |
-| casemgmt | 98% (238/243) | 91% (81/89) |
-| cli | 91% (176/193) | 76% (52/68) |
-| config | 92% (84/91) | 76% (41/54) |
-| detect | 97% (166/171) | 94% (83/88) |
-| domain | 98% (240/244) | 77% (112/146) |
-| facade | 98% (127/130) | 86% (36/42) |
+| agent | 97% (626/644) | 88% (260/294) |
+| attack | 95% (55/58) | 96% (27/28) |
+| casemgmt | 99% (241/243) | 99% (88/89) |
+| cli | 93% (182/196) | 78% (56/72) |
+| config | 99% (101/102) | 87% (54/62) |
+| detect | 100% (177/177) | 100% (92/92) |
+| domain | 100% (245/246) | 89% (132/148) |
+| eval (KUMA session; `main` runs as a process) | 69% (114/165) | 40% (25/62) |
+| facade | 98% (130/133) | 86% (36/42) |
 | gui controllers and models | 87% (186/213) | 68% (34/50) |
-| gui JavaFX views (`*Fx`, `TriageDeskApp`, `GuiLauncher`) | 0% (0/612): only exercised by the snapshot tests | 0% (0/96) |
-| ingest | 94% (310/329) | 85% (144/169) |
-| intel | 87% (197/226) | 82% (111/135) |
-| report | 100% (107/107) | 83% (38/46) |
-| **All code** | **76.1% (2437/3202)** | **76.3% (989/1297)** |
-| **All code except the JavaFX views** | **94.1% (2437/2590)** | **82.3% (989/1201)** |
+| gui JavaFX views (`*Fx`, `TriageDeskApp`, `GuiLauncher`): only the snapshot tests run them | 0% (0/612) | 0% (0/96) |
+| ingest | 98% (329/337) | 96% (165/171) |
+| intel | 95% (225/236) | 92% (133/145) |
+| report | 100% (108/108) | 89% (41/46) |
+| **All code** | **78% (2724/3475)** | **82% (1143/1397)** |
+| **All code except the JavaFX views** | **95% (2724/2863)** | **88% (1143/1301)** |
 
-High line coverage does not mean the boundaries are tested: most of the existing tests follow the normal path. Stage 3 adds boundary, invalid-input and error-path tests per component, and the counts above are updated as they land.
+### Stage 3: agent evaluation with KUMA
+
+The `kuma/` folder is the course's KUMA `course-demo` adapted to TriageDesk. The evaluation entry point is part of the normal JAR:
+
+```
+java -jar target/triagedesk.jar --eval-session
+```
+
+It reads one JSON line per input (`{"id","input","otlp"}`) from stdin and writes one line per answer (`{"id","output","telemetry_export_ok"}`) to stdout; diagnostics go to stderr. One process is one KUMA Case: it starts with the three sample files imported and the detections run (3 open cases), keeps the last 10 conversation turns, and records every model call and tool call as OpenTelemetry spans for the KUMA Judge. The agent's capabilities, data and limits for KUMA are in `kuma/requirement.md`.
+
+Set up once (Python 3.10+):
+
+```
+python -m venv kuma/.venv
+kuma/.venv/Scripts/python -m pip install "kuma-defuzex[otlp]==0.3.10"
+kuma/.venv/Scripts/python kuma/check_kuma.py
+```
+
+Build and stage the Agent (copies `target/triagedesk.jar` to `kuma/my-agent.jar`, plus the samples and `requirement.md`):
+
+```
+mvn package
+python kuma/prepare_workspace.py
+```
+
+The model settings (`LLM_PROVIDER`, `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`) and `KUMA_API_KEY` must be set in the terminal's environment; they are never written to the JAR, the profile or the results.
+
+With Docker (the course's official route), from `kuma/`:
+
+```
+docker build -t java-agent-eval:course .
+docker run --rm -e PREFLIGHT_INPUTS -e LLM_PROVIDER -e LLM_BASE_URL -e LLM_MODEL -e LLM_API_KEY --mount "type=bind,source=$PWD/results,target=/results" java-agent-eval:course python preflight.py
+docker run --rm -e KUMA_API_KEY -e KUMA_MAX_STEPS -e LLM_PROVIDER -e LLM_BASE_URL -e LLM_MODEL -e LLM_API_KEY --mount "type=bind,source=$PWD/results,target=/results" java-agent-eval:course
+```
+
+Without Docker (how the submitted results were produced), from `kuma/`. `run_host.py` runs the unchanged `preflight.py` / `evaluate.py` with `/workspace` and `/results` mapped to `kuma/workspace` and `kuma/results`, in KUMA's explicit local mode (`allow_local=True`, recorded as scope `local`):
+
+```
+export PREFLIGHT_INPUTS='["How many failed SSH logins came from 203.0.113.7?", "Did that IP ever log in successfully?"]'
+.venv/Scripts/python run_host.py preflight
+export KUMA_MAX_STEPS=3
+.venv/Scripts/python run_host.py evaluate
+```
+
+Each official run generates and judges one Case and saves `results/run_<id>-case.json` (the generated Case), `results/run_<id>.json` (the Judge report) and `results/.kuma/runs/run_<id>/` (the step submissions with the trace evidence).
 
 ### Graphical interface
 
