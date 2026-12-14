@@ -48,6 +48,30 @@ class EvalTraceTest {
     }
 
     @Test
+    void fastSpansNeverEndBeforeTheyStartAndStayInsideTheInvocation() {
+        // Defect found during the Stage 3 preflight: with an instant (mock) model, KUMA rejected the
+        // spans of a turn as trace_span_timing_invalid.
+        var exporter = new RecordingExporter(true);
+        var call = new ToolCall("c", "count_by", "{\"field\":\"srcIp\"}");
+        try (var trace = new EvalTrace(exporter, "fixture")) {
+            trace.onModelCall(Instant.now().minusSeconds(5), List.of(ChatMessage.user("q")), LlmReply.withToolCalls(call));
+            for (int i = 0; i < 200; i++) {
+                trace.onToolCall(Instant.now(), call, "{}", false);
+                trace.onModelCall(Instant.now(), List.of(ChatMessage.user("q")), LlmReply.text("a"));
+            }
+            assertTrue(trace.finish(true));
+        }
+        SpanData invocation = exporter.spans.stream()
+                .filter(s -> s.getName().equals("invoke_agent triagedesk")).findFirst().orElseThrow();
+        assertEquals(401, exporter.spans.size() - 1);
+        for (SpanData span : exporter.spans) {
+            assertTrue(span.getEndEpochNanos() >= span.getStartEpochNanos(), span.getName() + " ends before it starts");
+            assertTrue(span.getStartEpochNanos() >= invocation.getStartEpochNanos(), span.getName() + " starts before the invocation");
+            assertTrue(span.getEndEpochNanos() <= invocation.getEndEpochNanos(), span.getName() + " ends after the invocation");
+        }
+    }
+
+    @Test
     void aFailedExportIsNotConfirmed() {
         try (var trace = new EvalTrace(new RecordingExporter(false), "fixture")) {
             assertFalse(trace.finish(true));
