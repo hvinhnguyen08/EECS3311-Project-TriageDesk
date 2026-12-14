@@ -181,7 +181,7 @@ public class OpenAiClient implements LlmClient {
             JsonNode c = toolCalls.get(i);
             JsonNode fn = c.path("function");
             JsonNode args = fn.path("arguments");
-            String argsJson = args.isTextual() ? args.asText() : args.isMissingNode() ? "{}" : args.toString();
+            String argsJson = args.isTextual() ? args.asText() : args.isMissingNode() || args.isNull() ? "{}" : args.toString();
             String id = c.path("id").asText("");
             calls.add(new ToolCall(id.isEmpty() ? "call_" + i : id, fn.path("name").asText(), argsJson));
         }

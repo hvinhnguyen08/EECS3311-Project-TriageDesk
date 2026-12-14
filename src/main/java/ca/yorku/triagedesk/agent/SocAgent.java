@@ -389,7 +389,9 @@ public class SocAgent {
         String verdictText = json.path("verdict").asText("");
         Verdict verdict = Verdict.parse(verdictText);
         String reasoning = json.path("reasoning").asText("");
-        if (verdict == Verdict.NEEDS_REVIEW && !verdictText.strip().toUpperCase(Locale.ROOT).replace(' ', '_').equals("NEEDS_REVIEW")) {
+        // Same normalisation as Verdict.parse, so "needs-review" counts as a real NEEDS_REVIEW answer.
+        String normalised = verdictText.strip().toUpperCase(Locale.ROOT).replace(' ', '_').replace('-', '_');
+        if (verdict == Verdict.NEEDS_REVIEW && !normalised.equals("NEEDS_REVIEW")) {
             return TriageVerdict.needsReview("Unknown verdict '" + verdictText + "'. " + reasoning, r.toolTrace());
         }
         double confidence = json.path("confidence").asDouble(Double.NaN);

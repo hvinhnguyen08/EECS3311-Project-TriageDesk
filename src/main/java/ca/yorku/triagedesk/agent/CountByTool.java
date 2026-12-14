@@ -4,6 +4,7 @@ import ca.yorku.triagedesk.ingest.EventStore;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.TreeSet;
 
 /** Concrete command "count_by": counts matching events grouped by one field. Receiver: EventStore. */
 public class CountByTool implements Tool {
@@ -63,6 +64,11 @@ public class CountByTool implements Tool {
         result.put("eventsCounted", total);
         result.put("distinctValues", counts.size());
         result.put("counts", topCounts);
+        if (counts.isEmpty() && !EventStore.FIELDS.contains(field.strip())) {
+            // An unknown field (a typo such as "ip") would otherwise look like "no events", which misleads the model.
+            result.put("note", "No matching event has a value for '" + field.strip() + "'. Core fields: "
+                    + new TreeSet<>(EventStore.FIELDS) + "; attributes include status, method, path, userAgent, command.");
+        }
         return EventToolSupport.toJson(result);
     }
 }
