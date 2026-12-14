@@ -20,6 +20,8 @@ public class DetectionEngine {
 
     /** The four built-in detectors with the thresholds from the configuration. */
     public static DetectionEngine withStandardDetectors(AppConfig config) {
+        requireAtLeastTwo("DETECT_BRUTE_FORCE_THRESHOLD", config.getBruteForceThreshold());
+        requireAtLeastTwo("DETECT_WEB_SCAN_THRESHOLD", config.getWebScanThreshold());
         DetectionEngine engine = new DetectionEngine();
         engine.register(new WazuhAlertDetector(config.getWazuhMinLevel()));
         engine.register(new BruteForceDetector(config.getBruteForceThreshold(), config.getBruteForceWindow()));
@@ -27,6 +29,13 @@ public class DetectionEngine {
                 config.getSuccessAfterFailureMinFailures(), config.getSuccessAfterFailureWindow()));
         engine.register(new WebScanDetector(config.getWebScanThreshold(), config.getWebScanWindow()));
         return engine;
+    }
+
+    /** Names the setting, so the analyst knows which line of .env to fix. */
+    private static void requireAtLeastTwo(String setting, int value) {
+        if (value < 2) {
+            throw new IllegalArgumentException(setting + " must be at least 2 (it is " + value + ")");
+        }
     }
 
     public void register(Detector d) {
@@ -44,7 +53,8 @@ public class DetectionEngine {
             try {
                 findings.addAll(d.detect(events));
             } catch (RuntimeException e) {
-                lastErrors.add(d.name() + " failed: " + e.getMessage());
+                String reason = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
+                lastErrors.add(d.name() + " failed: " + reason);
             }
         }
         findings.sort(Comparator.comparing(Finding::firstSeen).thenComparing(Finding::detector));
