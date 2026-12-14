@@ -10,6 +10,7 @@ import ca.yorku.triagedesk.domain.Verdict;
 import ca.yorku.triagedesk.util.Json;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -202,6 +203,14 @@ public class SocAgent {
         return runLoop(Prompts.ANSWER, prompt, tools, available(INVESTIGATION_TOOLS));
     }
 
+    public AgentResult converse(List<ChatMessage> history, String question, String context, AgentObserver observer) {
+        List<ChatMessage> messages = new ArrayList<>();
+        messages.add(ChatMessage.system(Prompts.CHAT + "\n\nImported data: " + context));
+        messages.addAll(history);
+        messages.add(ChatMessage.user(question));
+        return runLoop(messages, tools, tools.names(), observer);
+    }
+
     /** Tokens used by the most recent task (for the GUI/CLI and the AI cost record). */
     public TokenUsage getLastUsage() {
         return lastUsage;
@@ -232,31 +241,59 @@ public class SocAgent {
         List<ChatMessage> messages = new ArrayList<>();
         messages.add(ChatMessage.system(system));
         messages.add(ChatMessage.user(prompt));
+        return runLoop(messages, registry, toolNames, AgentObserver.NONE);
+    }
+
+    private AgentResult runLoop(List<ChatMessage> messages, ToolRegistry registry, List<String> toolNames,
+                                AgentObserver observer) {
         List<String> specs = registry.specs(toolNames);
         List<String> trace = new ArrayList<>();
         TokenUsage usage = TokenUsage.NONE;
 
         try {
             for (int step = 0; step < maxSteps; step++) {
-                LlmReply reply = llm.chat(messages, specs);
+                LlmReply reply = callModel(messages, specs, observer);
                 usage = usage.plus(reply);
                 if (!reply.hasToolCall()) {
                     return new AgentResult(reply.text(), trace, false);
                 }
                 messages.add(ChatMessage.assistantToolCalls(reply.text().isEmpty() ? null : reply.text(), reply.toolCalls()));
                 for (ToolCall call : reply.toolCalls()) {
+                    checkInterrupted();
+                    Instant started = Instant.now();
                     String result = execute(registry, call, toolNames);
+                    observer.onToolCall(started, call, result, result.startsWith("ERROR:"));
                     trace.add(traceEntry(call, result));
                     messages.add(ChatMessage.toolResult(call, result));
                 }
             }
 
             messages.add(ChatMessage.user(STEP_LIMIT_PROMPT));
-            LlmReply last = llm.chat(messages, List.of());
+            LlmReply last = callModel(messages, List.of(), observer);
             usage = usage.plus(last);
             return new AgentResult(last.text(), trace, true);
         } finally {
             lastUsage = usage;
+        }
+    }
+
+    private LlmReply callModel(List<ChatMessage> messages, List<String> specs, AgentObserver observer) {
+        checkInterrupted();
+        Instant started = Instant.now();
+        LlmReply reply;
+        try {
+            reply = llm.chat(messages, specs);
+        } catch (RuntimeException error) {
+            observer.onModelCall(started, List.copyOf(messages), null);
+            throw error;
+        }
+        observer.onModelCall(started, List.copyOf(messages), reply);
+        return reply;
+    }
+
+    private static void checkInterrupted() {
+        if (Thread.currentThread().isInterrupted()) {
+            throw new LlmException("Agent execution interrupted");
         }
     }
 
@@ -287,13 +324,7 @@ public class SocAgent {
         return call.name() + " " + call.argumentsJson().replaceAll("\\s+", " ") + " -> " + shown;
     }
 
-    /** The case as compact JSON for the triage prompt: findings, a sample of evidence, IOCs and notes. */
-    static String caseFacts(Case c) {
-        Map<String, Object> facts = new LinkedHashMap<>();
-        facts.put("caseId", c.getId());
-        facts.put("title", c.getTitle());
-        facts.put("severity", c.getSeverity().name());
-        facts.put("state", c.getState().name());
+    static List<Map<String, Object>> findingFacts(Case c) {
         List<Map<String, Object>> findings = new ArrayList<>();
         for (Finding f : c.getFindings()) {
             Map<String, Object> m = new LinkedHashMap<>();
@@ -309,7 +340,17 @@ public class SocAgent {
             m.put("eventCount", f.events().size());
             findings.add(m);
         }
-        facts.put("findings", findings);
+        return findings;
+    }
+
+    /** The case as compact JSON for the triage prompt: findings, a sample of evidence, IOCs and notes. */
+    static String caseFacts(Case c) {
+        Map<String, Object> facts = new LinkedHashMap<>();
+        facts.put("caseId", c.getId());
+        facts.put("title", c.getTitle());
+        facts.put("severity", c.getSeverity().name());
+        facts.put("state", c.getState().name());
+        facts.put("findings", findingFacts(c));
         List<SecurityEvent> events = c.getEvents();
         facts.put("evidenceEventCount", events.size());
         facts.put("evidenceSample", evidenceSample(c).stream().map(EventToolSupport::summarise).toList());

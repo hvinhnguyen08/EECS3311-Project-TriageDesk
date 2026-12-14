@@ -1,6 +1,10 @@
 package ca.yorku.triagedesk.facade;
 
+import ca.yorku.triagedesk.agent.AgentObserver;
+import ca.yorku.triagedesk.agent.ChatMessage;
 import ca.yorku.triagedesk.agent.CountByTool;
+import ca.yorku.triagedesk.agent.GetCaseTool;
+import ca.yorku.triagedesk.agent.ListCasesTool;
 import ca.yorku.triagedesk.agent.LlmClient;
 import ca.yorku.triagedesk.agent.LlmClients;
 import ca.yorku.triagedesk.agent.LlmException;
@@ -107,7 +111,9 @@ public class SocAssistant {
         ToolRegistry tools = new ToolRegistry()
                 .register(new SearchEventsTool(store))
                 .register(new CountByTool(store))
-                .register(new LookupIocTool(enrichment));
+                .register(new LookupIocTool(enrichment))
+                .register(new ListCasesTool(cases))
+                .register(new GetCaseTool(cases));
         return new SocAssistant(store, new LogParserFactory(config.getLogTimeZone()),
                 DetectionEngine.withStandardDetectors(config), cases, enrichment, AttackMapper.loadBundled(),
                 () -> new SocAgent(llm.get(), tools, config.getLlmMaxSteps()));
@@ -315,12 +321,19 @@ public class SocAssistant {
         if (eventStore.size() == 0) {
             throw new IllegalStateException("Import a file first");
         }
+        return agent().answer(question.strip(), importedContext());
+    }
+
+    public AgentResult chat(List<ChatMessage> history, String question, AgentObserver observer) {
+        return agent().converse(history, question, importedContext(), observer);
+    }
+
+    private String importedContext() {
         List<String> files = new ArrayList<>();
         for (String b : listBatches()) {
             files.add(b + " (" + eventStore.getBatch(b).size() + " events)");
         }
-        String context = eventStore.size() + " events in " + String.join(", ", files) + ", " + timeRange(eventStore.all());
-        return agent().answer(question.strip(), context);
+        return eventStore.size() + " events in " + String.join(", ", files) + ", " + timeRange(eventStore.all());
     }
 
     /** Which model the AI features use, for example "openai-compatible gpt-4o-mini at api.openai.com". */

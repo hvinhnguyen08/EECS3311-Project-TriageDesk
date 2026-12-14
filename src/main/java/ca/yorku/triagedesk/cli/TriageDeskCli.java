@@ -3,6 +3,7 @@ package ca.yorku.triagedesk.cli;
 import ca.yorku.triagedesk.agent.TokenUsage;
 import ca.yorku.triagedesk.attack.MappingResult;
 import ca.yorku.triagedesk.config.AppConfig;
+import ca.yorku.triagedesk.eval.EvalMain;
 import ca.yorku.triagedesk.domain.AgentResult;
 import ca.yorku.triagedesk.domain.AttackTechnique;
 import ca.yorku.triagedesk.domain.Case;
@@ -60,6 +61,10 @@ public class TriageDeskCli implements Runnable {
     }
 
     public static void main(String[] args) {
+        if (args.length == 1 && "--eval-session".equals(args[0])) {
+            EvalMain.main(args);
+            return;
+        }
         System.exit(commandLine(new TriageDeskCli()).execute(args));
     }
 

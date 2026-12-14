@@ -122,7 +122,26 @@ public class OpenAiClient implements LlmClient {
         ObjectNode body = mapper.createObjectNode();
         body.put("model", model);
         body.put("temperature", TEMPERATURE);
-        ArrayNode msgs = body.putArray("messages");
+        body.set("messages", encodeMessages(messages));
+        if (toolSpecs != null && !toolSpecs.isEmpty()) {
+            ArrayNode tools = body.putArray("tools");
+            for (String spec : toolSpecs) {
+                ObjectNode tool = tools.addObject();
+                tool.put("type", "function");
+                try {
+                    tool.set("function", mapper.readTree(spec));
+                } catch (JsonProcessingException e) {
+                    throw new IllegalArgumentException("Tool spec is not valid JSON: " + spec, e);
+                }
+            }
+            body.put("tool_choice", "auto");
+        }
+        return body.toString();
+    }
+
+    /** Encodes the messages in chat-completions wire format. */
+    public static ArrayNode encodeMessages(List<ChatMessage> messages) {
+        ArrayNode msgs = Json.mapper().createArrayNode();
         for (ChatMessage m : messages) {
             ObjectNode node = msgs.addObject();
             node.put("role", m.role());
@@ -146,20 +165,7 @@ public class OpenAiClient implements LlmClient {
                 node.put("tool_call_id", m.toolCallId());
             }
         }
-        if (toolSpecs != null && !toolSpecs.isEmpty()) {
-            ArrayNode tools = body.putArray("tools");
-            for (String spec : toolSpecs) {
-                ObjectNode tool = tools.addObject();
-                tool.put("type", "function");
-                try {
-                    tool.set("function", mapper.readTree(spec));
-                } catch (JsonProcessingException e) {
-                    throw new IllegalArgumentException("Tool spec is not valid JSON: " + spec, e);
-                }
-            }
-            body.put("tool_choice", "auto");
-        }
-        return body.toString();
+        return msgs;
     }
 
     /** Reads choices[0].message: its text and tool calls, plus the token usage if reported. */
