@@ -35,6 +35,46 @@ class SocAgentLoopTest {
     }
 
     @Test
+    void converseSendsReadOnlyCapabilitiesAndReputationRules() {
+        MockLlmClient llm = new MockLlmClient(LlmReply.text("ok"));
+        new SocAgent(llm, tools, 6).converse(List.of(), "Can you help?", "sample events", AgentObserver.NONE);
+
+        ChatMessage system = llm.getRequests().get(0).get(0);
+        assertEquals(ChatMessage.SYSTEM, system.role());
+        String prompt = system.content();
+        for (String rule : List.of(
+                "read-only tools",
+                "investigate imported security events, inspect cases",
+                "cannot change cases, block IPs, run commands or contact anyone",
+                "Never claim that you\nperformed or confirmed completion",
+                "explain the specific limitation and offer relevant help",
+                "triagedesk status CASE-0001 close --as false_positive",
+                "For reputation questions, call lookup_ioc before answering",
+                "say the reputation score is unavailable. Never invent a score.",
+                "Decline only clearly unrelated requests",
+                "Imported data: sample events")) {
+            assertTrue(prompt.contains(rule), () -> "Chat prompt is missing: " + rule);
+        }
+        assertFalse(prompt.contains("If the question is not about the imported logs"));
+    }
+
+    @Test
+    void answerSendsOriginalAskPrompt() {
+        MockLlmClient llm = new MockLlmClient(LlmReply.text("ok"));
+        new SocAgent(llm, tools, 6).answer("What happened?", "sample events");
+
+        ChatMessage system = llm.getRequests().get(0).get(0);
+        assertEquals(ChatMessage.SYSTEM, system.role());
+        assertEquals("""
+                You are TriageDesk, an assistant that answers a SOC analyst's questions about the imported security \
+                events. Use the tools to get the facts; never guess numbers, IP addresses or names. Combine several \
+                tool calls when a question needs it.
+                If the question is not about the imported logs, say that you can only answer questions about the \
+                imported data.
+                Answer briefly and include the key numbers.""", system.content());
+    }
+
+    @Test
     void directAnswerNeedsNoTools() {
         MockLlmClient llm = new MockLlmClient(LlmReply.text("Nothing to check."));
 
