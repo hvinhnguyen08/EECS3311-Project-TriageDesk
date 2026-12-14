@@ -138,11 +138,23 @@ public class AuthLogParser implements LogParser {
         }
         Instant now = clock.instant();
         int year = now.atZone(zone).getYear();
-        LocalDateTime local = LocalDateTime.of(year, monthNumber, day, 0, 0).with(LocalTime.parse(time));
+        LocalDateTime local;
+        try {
+            local = LocalDateTime.of(year, monthNumber, day, 0, 0);
+        } catch (DateTimeException e) {
+            // Feb 29 in a non-leap year can only be from the previous (leap) year; otherwise impossible.
+            local = LocalDateTime.of(year - 1, monthNumber, day, 0, 0);
+        }
+        local = local.with(LocalTime.parse(time));
         Instant result = local.atZone(zone).toInstant();
         // A December log read in January belongs to the previous year.
         if (result.isAfter(now.plus(Duration.ofDays(1)))) {
-            result = local.minusYears(1).atZone(zone).toInstant();
+            LocalDateTime previous = local.minusYears(1);
+            if (previous.getDayOfMonth() != day) {
+                // minusYears turns Feb 29 into Feb 28: the line cannot be from the previous year.
+                throw new DateTimeException("Feb 29 does not exist in " + previous.getYear());
+            }
+            result = previous.atZone(zone).toInstant();
         }
         return result;
     }

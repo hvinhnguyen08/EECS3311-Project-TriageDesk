@@ -16,7 +16,11 @@ public class ApacheLogParser implements LogParser {
 
     public static final String SOURCE = "apache";
 
-    private static final String QUOTED = "\"((?:[^\"\\\\]|\\\\.)*)\"";
+    /**
+     * A quoted field with backslash escapes. The quantifiers are possessive so that a long field
+     * is matched without one level of regex recursion per character (StackOverflowError).
+     */
+    private static final String QUOTED = "\"((?:[^\"\\\\]++|\\\\.)*+)\"";
     private static final Pattern LINE = Pattern.compile(
             "^(\\S+) (\\S+) (\\S+) \\[([^\\]]+)\\] " + QUOTED + " (\\d{3}) (\\S+)(?: " + QUOTED + " " + QUOTED + ")?.*$");
     private static final DateTimeFormatter TIME =

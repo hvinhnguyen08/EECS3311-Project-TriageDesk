@@ -51,7 +51,10 @@ public class EventStore {
         this.dataDir = dataDir;
     }
 
-    /** Replaces the in-memory events with the saved ones. Unreadable lines are ignored. */
+    /**
+     * Replaces the in-memory events with the saved ones. Unreadable lines, including lines with
+     * invalid UTF-8 bytes, are ignored.
+     */
     public synchronized void load() {
         events.clear();
         Path file = file();
@@ -59,7 +62,9 @@ public class EventStore {
             return;
         }
         try {
-            for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
+            // Decoded leniently: Files.readAllLines would fail the whole load on one invalid byte.
+            String content = new String(Files.readAllBytes(file), StandardCharsets.UTF_8);
+            for (String line : content.lines().toList()) {
                 if (line.isBlank()) {
                     continue;
                 }
