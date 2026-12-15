@@ -49,6 +49,7 @@ public class CountByTool implements Tool {
             throw new IllegalArgumentException("'field' is required, for example {\"field\":\"srcIp\"}");
         }
         int top = ToolArgs.takeInt(criteria, "top", DEFAULT_TOP, MAX_TOP);
+        EventToolSupport.requireKnownBatch(store, criteria);
         Map<String, Integer> counts = store.countBy(field.strip(), criteria);
 
         Map<String, Integer> topCounts = new LinkedHashMap<>();

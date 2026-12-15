@@ -45,6 +45,7 @@ public class SearchEventsTool implements Tool {
     public String execute(String argsJson) {
         Map<String, String> criteria = ToolArgs.parse(argsJson);
         int limit = ToolArgs.takeInt(criteria, "limit", DEFAULT_LIMIT, MAX_LIMIT);
+        EventToolSupport.requireKnownBatch(store, criteria);
         List<SecurityEvent> matches = store.search(criteria);
 
         Map<String, Object> result = new LinkedHashMap<>();

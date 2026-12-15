@@ -1,6 +1,7 @@
 package ca.yorku.triagedesk.agent;
 
 import ca.yorku.triagedesk.domain.SecurityEvent;
+import ca.yorku.triagedesk.ingest.EventStore;
 import ca.yorku.triagedesk.util.Json;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.node.ArrayNode;
@@ -44,6 +45,24 @@ final class EventToolSupport {
         string(p, "status", "HTTP status code of a web request, for example 404 (exact match; use this, not text,"
                 + " to count or find responses by status)");
         return schema;
+    }
+
+    /**
+     * Rejects a batchId that is not an imported file. In official KUMA run f4be2cb3 the model passed a case ID
+     * (batchId "CASE-0002"), matched nothing and reported "no source IPs"; an error that names the imported files
+     * and the right way to reach a case's events lets the model correct the call instead.
+     */
+    static void requireKnownBatch(EventStore store, Map<String, String> criteria) {
+        String batchId = criteria.get("batchId");
+        if (batchId == null || batchId.isBlank()) {
+            return;
+        }
+        List<String> known = store.batchIds();
+        if (!known.contains(batchId.strip())) {
+            throw new IllegalArgumentException("Unknown batchId '" + batchId.strip() + "'. batchId is an imported"
+                    + " file name, one of " + known + ", not a case ID. To get a case's events, call get_case and"
+                    + " filter by its srcIp, host or user (omit batchId to search all files).");
+        }
     }
 
     static ObjectNode string(ObjectNode properties, String name, String description) {
