@@ -1,0 +1,78 @@
+Excerpts of the Codex CLI session logs (codex exec): the session header and the final token count of each run.
+Full logs are kept locally (they contain the whole repository as read by Codex); nothing below is redacted except as noted.
+
+===== prompt 01 =====
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: V:\YorkU\EECS3311-Project-TriageDesk
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+...
+1938:tokens used
+1939-48,257
+
+===== prompt 02 =====
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: V:\YorkU\EECS3311-Project-TriageDesk
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+...
+3242:tokens used
+3243-68,497
+
+===== prompt 03 =====
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: V:\YorkU\EECS3311-Project-TriageDesk
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+...
+1620:tokens used
+1621-55,311
+
+===== prompt 04 =====
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.174.0
+--------
+workdir: V:\YorkU\EECS3311-Project-TriageDesk
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: danger-full-access
+reasoning effort: none
+reasoning summaries: none
+...
+746:tokens used
+747-31,231

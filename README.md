@@ -50,7 +50,7 @@ mvn package
 
 Agent behaviour is evaluated separately with KUMA (see "Stage 3: agent evaluation with KUMA" below).
 
-**Current results (Dec 14, 2026, `mvn verify`): 1262 tests (569 test methods, many parameterised) in 75 test classes, 0 failures, 0 errors, 3 skipped** (the GUI snapshot tests). Baseline before Stage 3: 202 tests. The Stage 3 tests add boundary, invalid-input and error cases per component (parsers, event store, detectors, the full case state matrix, case grouping and persistence, IOC extraction, threat-intel HTTP errors against a local fake server, ATT&CK mapping, report escaping, configuration, the agent's safeguards, the KUMA evaluation session) and an end-to-end CLI test that replays the whole workflow in a temporary data folder. 18 defects were fixed (D1-D17 found by these tests, D18 by the final KUMA preflight); they are listed in `CHANGES.md` (D1-D18).
+**Current results (Dec 14, 2026, `mvn verify`): 1262 tests (571 test methods, many parameterised) in 75 test classes, 0 failures, 0 errors, 3 skipped** (the GUI snapshot tests). Baseline before Stage 3: 202 tests. The Stage 3 tests add boundary, invalid-input and error cases per component (parsers, event store, detectors, the full case state matrix, case grouping and persistence, IOC extraction, threat-intel HTTP errors against a local fake server, ATT&CK mapping, report escaping, configuration, the agent's safeguards, the KUMA evaluation session) and an end-to-end CLI test that replays the whole workflow in a temporary data folder. 18 defects were fixed (D1-D17 found by these tests, D18 by the final KUMA preflight); they are listed in `CHANGES.md` (D1-D18).
 
 | Package | Line coverage | Branch coverage |
 |---|---|---|
@@ -73,7 +73,7 @@ Agent behaviour is evaluated separately with KUMA (see "Stage 3: agent evaluatio
 
 ### Stage 3: agent evaluation with KUMA
 
-The Stage 3 report is [stage3-report.docx](stage3-report.docx) (source: [docs/stage3/](docs/stage3/)). Evidence map: the ten official Cases and the retest are in `kuma/results/` (`run_<id>-case.json`, `run_<id>.json`, `.kuma/runs/run_<id>/`, `logs/`); the local replays are in `kuma/results/replay/`; the local behaviour checks are in `kuma/results/local-checks/`; the Codex prompts and responses are in `docs/stage3/codex/`.
+The Stage 3 report is [stage3-report.docx](stage3-report.docx) (source: [docs/stage3/](docs/stage3/)). Evidence map: the ten official Cases and the retest are in `kuma/results/` (`run_<id>-case.json`, `run_<id>.json`, `.kuma/runs/run_<id>/`, `logs/`); the local replays are in `kuma/results/replay/`; the local behaviour checks are in `kuma/results/local-checks/`; the Codex prompts and responses are in `docs/stage3/codex/`; the coverage snapshots (final and baseline) are in `docs/stage3/coverage/`; the real-model preflight of the final agent is `kuma/results/logs/preflight-final.log`. The official Cases ran on the host with runtime scope `local` (no Docker on the student machine). The course Docker image build and a mock-model preflight inside it ran on GitHub Actions (`.github/workflows/kuma-docker.yml`, workflow run 49440142302 on commit `f7c3441`), with the logs in `kuma/results/ci-docker/`.
 
 The `kuma/` folder is the course's KUMA `course-demo` adapted to TriageDesk. The evaluation entry point is part of the normal JAR:
 

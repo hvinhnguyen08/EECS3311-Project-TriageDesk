@@ -24,4 +24,3 @@ __MACOSX/
 
 # KUMA local runner environment and raw runner output
 kuma/.venv/
-docs/stage3/stage3-report.built.md
