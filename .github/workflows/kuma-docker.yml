@@ -5,6 +5,7 @@
 #   2. builds the course image from kuma/Dockerfile with the TriageDesk JAR,
 #   3. runs the course preflight.py inside that image with the offline mock model (no API keys, no KUMA credit),
 # and pushes the logs to the branch ci-evidence so they can be copied into the submission.
+# Rerun on the final agent commit (after fix D18).
 name: KUMA Docker preflight
 
 on:
