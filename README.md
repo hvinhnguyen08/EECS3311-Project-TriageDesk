@@ -117,7 +117,7 @@ export KUMA_MAX_STEPS=3
 .venv/Scripts/python run_host.py evaluate
 ```
 
-To run N Cases in a row with one log per Case (this is how the submitted evidence was produced; the script reads the model settings and `KUMA_API_KEY` from the git-ignored `.env` into its own process, without printing them):
+To run N Cases in a row with one log per Case (this is how the submitted evidence was produced, as `run_official.sh workspace-baseline 1 baseline`, then `workspace-baseline 9 baseline`, then `workspace 4 retest`; the script reads the model settings and `KUMA_API_KEY` from the git-ignored `.env` into its own process, without printing them):
 
 ```
 KUMA_PYTHON=<venv>/Scripts/python bash run_official.sh workspace 10 <label>

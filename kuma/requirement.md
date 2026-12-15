@@ -14,7 +14,7 @@ Initial session state (identical for every session): three sample files are alre
 - `alerts.json`: 12 Wazuh alerts from hosts web01 and db01.
 - `auth.log`: 35 Linux sshd/sudo/cron events from host web01.
 - `access.log`: 51 Apache web requests to web01.
-- In total 98 events on 28 October 2026, between about 08:55 and 12:00 UTC. Busiest source IPs: 198.51.100.23 (42 events), 203.0.113.7 (20), 192.168.1.20 (9).
+- In total 98 events on 28 October 2026, between about 08:40 and 12:00 UTC. Busiest source IPs: 198.51.100.23 (42 events), 203.0.113.7 (20), 192.168.1.20 (9).
 - Detection produced 8 findings grouped into 3 open cases (state NEW): CASE-0001 (brute force from 203.0.113.7 against 4 accounts followed by a successful login as `deploy`, plus a file integrity change), CASE-0002 (a web directory scan by 198.51.100.23 with gobuster and an SQL injection attempt), CASE-0003 (a Wazuh rootcheck alert for a trojaned `/usr/bin/curl` on a host).
 
 Tools available to the agent (all read-only; the agent cannot change data):

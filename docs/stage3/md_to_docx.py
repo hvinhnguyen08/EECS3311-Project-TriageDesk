@@ -7,6 +7,7 @@ blocks.
     python docs/stage3/md_to_docx.py docs/stage3/stage3-report.md stage3-report.docx
 """
 
+import datetime
 import re
 import sys
 
@@ -16,7 +17,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt, RGBColor
 
-INLINE = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))")
+INLINE = re.compile(r"(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\)|(?<![\w*])\*(?![\s*])[^*]+?(?<![\s*])\*(?![\w*]))")
 
 
 def add_inline(paragraph, text, size=None):
@@ -31,6 +32,9 @@ def add_inline(paragraph, text, size=None):
             run.font.name = "Consolas"
             run._element.rPr.rFonts.set(qn("w:eastAsia"), "Consolas")
             run.font.color.rgb = RGBColor(0x1F, 0x3A, 0x5F)
+        elif part.startswith("*") and part.endswith("*") and len(part) > 2:
+            run = paragraph.add_run(part[1:-1].replace("`", ""))
+            run.italic = True
         elif part.startswith("["):
             label, url = re.match(r"\[([^\]]+)\]\(([^)]+)\)", part).groups()
             run = paragraph.add_run(label if label == url else f"{label} ({url})")
@@ -68,11 +72,35 @@ def add_table(doc, rows):
     doc.add_paragraph()
 
 
+def add_page_numbers(doc):
+    """Centred "Page N" footer using a PAGE field."""
+    paragraph = doc.sections[0].footer.paragraphs[0]
+    paragraph.alignment = 1
+    paragraph.add_run("Page ")
+    run = paragraph.add_run()
+    for kind, text in (("begin", None), (None, "PAGE"), ("end", None)):
+        if kind:
+            el = OxmlElement("w:fldChar")
+            el.set(qn("w:fldCharType"), kind)
+        else:
+            el = OxmlElement("w:instrText")
+            el.set(qn("xml:space"), "preserve")
+            el.text = text
+        run._r.append(el)
+
+
 def convert(src, dest):
     doc = Document()
     doc.core_properties.title = "stage3-report"
     doc.core_properties.author = "Hoang Vinh Nguyen"
     doc.core_properties.subject = "EECS 3311 Fall 2026, Stage 3: Testing and Agent Validation"
+    now = datetime.datetime.now()
+    doc.core_properties.created = now
+    doc.core_properties.modified = now
+    doc.core_properties.last_modified_by = "Hoang Vinh Nguyen"
+    doc.core_properties.comments = ""
+    doc.core_properties.revision = 1
+    add_page_numbers(doc)
     style = doc.styles["Normal"]
     style.font.name = "Calibri"
     style.font.size = Pt(11)
@@ -122,6 +150,26 @@ def convert(src, dest):
             add_inline(p, line)
         i += 1
     doc.save(dest)
+    drop_thumbnail(dest)
+
+
+def drop_thumbnail(path):
+    """Remove python-docx's template thumbnail so file browsers do not show an unrelated preview."""
+    import zipfile
+    with zipfile.ZipFile(path) as z:
+        items = [(i, z.read(i.filename)) for i in z.infolist() if "thumbnail" not in i.filename.lower()]
+    for n, (info, data) in enumerate(items):
+        if info.filename == "_rels/.rels":
+            text = data.decode("utf-8")
+            text = re.sub(r'<Relationship [^>]*thumbnail[^>]*/>', "", text)
+            items[n] = (info, text.encode("utf-8"))
+        elif info.filename == "[Content_Types].xml":
+            text = data.decode("utf-8")
+            text = re.sub(r'<Default Extension="jpeg"[^>]*/>', "", text)
+            items[n] = (info, text.encode("utf-8"))
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for info, data in items:
+            z.writestr(info, data)
 
 
 if __name__ == "__main__":
