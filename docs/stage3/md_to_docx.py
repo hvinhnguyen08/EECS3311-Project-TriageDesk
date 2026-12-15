@@ -94,7 +94,7 @@ def convert(src, dest):
     doc.core_properties.title = "stage3-report"
     doc.core_properties.author = "Hoang Vinh Nguyen"
     doc.core_properties.subject = "EECS 3311 Fall 2026, Stage 3: Testing and Agent Validation"
-    now = datetime.datetime.now()
+    now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
     doc.core_properties.created = now
     doc.core_properties.modified = now
     doc.core_properties.last_modified_by = "Hoang Vinh Nguyen"
@@ -151,6 +151,7 @@ def convert(src, dest):
         i += 1
     doc.save(dest)
     drop_thumbnail(dest)
+    fix_app_properties(dest)
 
 
 def drop_thumbnail(path):
@@ -174,3 +175,17 @@ def drop_thumbnail(path):
 
 if __name__ == "__main__":
     convert(sys.argv[1], sys.argv[2])
+
+
+def fix_app_properties(path):
+    """Replace python-docx's template app.xml (Word for Mac, 1 page, 0 words) with neutral values."""
+    import zipfile
+    app = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+           '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" '
+           'xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">'
+           '<Application>python-docx (docs/stage3/md_to_docx.py)</Application></Properties>')
+    with zipfile.ZipFile(path) as z:
+        items = [(i, z.read(i.filename)) for i in z.infolist()]
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for info, data in items:
+            z.writestr(info, app.encode("utf-8") if info.filename == "docProps/app.xml" else data)
