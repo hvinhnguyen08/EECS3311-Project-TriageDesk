@@ -1,0 +1,33 @@
+KUMA: Update required: 0.3.10 -> 0.11.0. https://github.com/DefuzeX-AI/KUMA-DefuzeX/releases/tag/v0.11.0 (Reminder only; no automatic installation or interruption of current work.)
+Traceback (most recent call last):
+  File "V:\YorkU\EECS3311-Project-TriageDesk\kuma\run_host.py", line 83, in <module>
+    main()
+  File "V:\YorkU\EECS3311-Project-TriageDesk\kuma\run_host.py", line 79, in main
+    module.main()
+  File "V:\YorkU\EECS3311-Project-TriageDesk\kuma\evaluate.py", line 53, in main
+    run = create_run(
+          ^^^^^^^^^^^
+  File "V:\YorkU\EECS3311-Project-TriageDesk\kuma\run_host.py", line 76, in create_run
+    return real_create_run(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "V:\YorkU\kuma-venv\Lib\site-packages\kuma\api.py", line 860, in create_run
+    raw_case = adapted_case_provider.generate_case(context)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "V:\YorkU\kuma-venv\Lib\site-packages\kuma\providers\official_case.py", line 961, in generate_case
+    return self._run_operation(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "V:\YorkU\kuma-venv\Lib\site-packages\kuma\providers\official_case.py", line 1058, in _run_operation
+    return await_operation(
+           ^^^^^^^^^^^^^^^^
+  File "V:\YorkU\kuma-venv\Lib\site-packages\kuma\transport\operations.py", line 669, in await_operation
+    response = start(state.idempotency_key, deadline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "V:\YorkU\kuma-venv\Lib\site-packages\kuma\providers\official_case.py", line 1038, in start_operation
+    return self.client.json(
+           ^^^^^^^^^^^^^^^^^
+  File "V:\YorkU\kuma-venv\Lib\site-packages\kuma\transport\backend.py", line 1549, in json
+    return self._send(
+           ^^^^^^^^^^^
+  File "V:\YorkU\kuma-venv\Lib\site-packages\kuma\transport\backend.py", line 1494, in _send
+    raise error from None
+kuma.errors.LimitExceededError: Insufficient quota. Please check your account allowance.

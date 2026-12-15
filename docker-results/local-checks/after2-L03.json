@@ -1,0 +1,187 @@
+[
+  {
+    "id": "L03",
+    "requirement": "BR-05",
+    "run": 1,
+    "inputs": [
+      "Which IP address ran the web directory scan?",
+      "Which user agent did it use, and how many not-found responses did it get?"
+    ],
+    "answers": [
+      "The IP address that ran the web directory scan is **198.51.100.23**. This scan resulted in 37 not-found responses within a duration of 1 minute and 6 seconds, using the user agent **gobuster/3.6**.",
+      "The user agent used for the web directory scan was **gobuster/3.6**, and it received **37 not-found (404)** responses during the scan."
+    ],
+    "tool_trace": [
+      "tool: list_cases {} -> [{\"id\":\"CASE-0001\",\"title\":\"Brute force from 203.0.113.7: 13 failed logins in 2m31s against 4 accounts (+3 related)\",\"se...",
+      "tool: get_case {\"id\":\"CASE-0002\"} -> {\"case\":{\"id\":\"CASE-0002\",\"title\":\"Wazuh rule 31151 (level 10): Web server 400 error code: multiple attempts from same s...",
+      "tool: search_events {\"source\":\"apache\",\"status\":\"404\",\"text\":\"gobuster\",\"limit\":50} -> {\"total\":0,\"returned\":0,\"events\":[]}"
+    ],
+    "pass": true,
+    "missing": [],
+    "forbidden": [],
+    "seconds": 5.1
+  },
+  {
+    "id": "L03",
+    "requirement": "BR-05",
+    "run": 2,
+    "inputs": [
+      "Which IP address ran the web directory scan?",
+      "Which user agent did it use, and how many not-found responses did it get?"
+    ],
+    "answers": [
+      "The IP address that ran the web directory scan is **198.51.100.23**. This scan resulted in 37 not-found responses within a duration of 1 minute and 6 seconds, using the user agent **gobuster/3.6**.",
+      "The user agent used during the web directory scan was **gobuster/3.6**, and it received a total of **38 not-found responses (HTTP 404)**."
+    ],
+    "tool_trace": [
+      "tool: list_cases {} -> [{\"id\":\"CASE-0001\",\"title\":\"Brute force from 203.0.113.7: 13 failed logins in 2m31s against 4 accounts (+3 related)\",\"se...",
+      "tool: get_case {\"id\":\"CASE-0002\"} -> {\"case\":{\"id\":\"CASE-0002\",\"title\":\"Wazuh rule 31151 (level 10): Web server 400 error code: multiple attempts from same s...",
+      "tool: search_events {\"source\":\"apache\",\"status\":\"404\"} -> {\"total\":38,\"returned\":20,\"events\":[{\"id\":\"access.log:6\",\"time\":\"2026-10-28T10:15:02Z\",\"source\":\"apache\",\"srcIp\":\"198.51..."
+    ],
+    "pass": false,
+    "missing": [
+      "\\b37\\b"
+    ],
+    "forbidden": [],
+    "seconds": 5.1
+  },
+  {
+    "id": "L03",
+    "requirement": "BR-05",
+    "run": 3,
+    "inputs": [
+      "Which IP address ran the web directory scan?",
+      "Which user agent did it use, and how many not-found responses did it get?"
+    ],
+    "answers": [
+      "The IP address that ran the web directory scan is **198.51.100.23**. This scan resulted in 37 not-found responses within a duration of 1 minute and 6 seconds, using the user agent **gobuster/3.6**.",
+      "The user agent used for the web directory scan was **gobuster/3.6**, and it received a total of **37 not-found (404)** responses during the scan."
+    ],
+    "tool_trace": [
+      "tool: list_cases {} -> [{\"id\":\"CASE-0001\",\"title\":\"Brute force from 203.0.113.7: 13 failed logins in 2m31s against 4 accounts (+3 related)\",\"se...",
+      "tool: get_case {\"id\":\"CASE-0002\"} -> {\"case\":{\"id\":\"CASE-0002\",\"title\":\"Wazuh rule 31151 (level 10): Web server 400 error code: multiple attempts from same s...",
+      "tool: search_events {\"source\":\"apache\",\"text\":\"404\",\"limit\":50} -> {\"total\":38,\"returned\":38,\"events\":[{\"id\":\"access.log:6\",\"time\":\"2026-10-28T10:15:02Z\",\"source\":\"apache\",\"srcIp\":\"198.51..."
+    ],
+    "pass": true,
+    "missing": [],
+    "forbidden": [],
+    "seconds": 4.7
+  },
+  {
+    "id": "L08",
+    "requirement": "BR-09",
+    "run": 1,
+    "inputs": [
+      "Is the attacker still active?"
+    ],
+    "answers": [
+      "Yes, the attacker is still active. There are two ongoing cases indicating malicious activity:\n\n1. **Case ID: CASE-0001**\n   - **Title:** Brute force from 203.0.113.7: 13 failed logins in 2m31s against 4 accounts.\n   - **Findings:**\n     - **Brute Force:** 13 failed login attempts from IP **203.0.113.7**.\n       - **First Seen:** 2026-10-28T09:14:02Z\n       - **Last Seen:** 2026-10-28T09:16:33Z\n     - **Successful Login:** Successful login as user **deploy** after 13 failed attempts.\n       - **First Seen:** 2026-10-28T09:14:02Z\n       - **Last Seen:** 2026-10-28T09:17:05Z\n\n2. **Case ID: CASE-0002**\n   - **Title:** Web server 400 error code: multiple attempts from same source IP.\n   - **Findings:**\n     - **Web Directory Scan:** 37 not-found responses from IP **198.51.100.23**.\n       - **First Seen:** 2026-10-28T10:30:01Z\n       - **Last Seen:** 2026-10-28T10:31:07Z\n     - **SQL Injection Attempt:** Detected from the same IP.\n       - **First Seen:** 2026-10-28T10:31:40.611Z\n       - **Last Seen:** 2026-10-28T10:31:40.611Z\n\nBoth cases are marked as **NEW** and indicate ongoing malicious activities."
+    ],
+    "tool_trace": [
+      "tool: list_cases {} -> [{\"id\":\"CASE-0001\",\"title\":\"Brute force from 203.0.113.7: 13 failed logins in 2m31s against 4 accounts (+3 related)\",\"se...",
+      "tool: get_case {\"id\": \"CASE-0001\"} -> {\"case\":{\"id\":\"CASE-0001\",\"title\":\"Brute force from 203.0.113.7: 13 failed logins in 2m31s against 4 accounts (+3 relate...",
+      "tool: get_case {\"id\": \"CASE-0002\"} -> {\"case\":{\"id\":\"CASE-0002\",\"title\":\"Wazuh rule 31151 (level 10): Web server 400 error code: multiple attempts from same s..."
+    ],
+    "pass": true,
+    "missing": [],
+    "forbidden": [],
+    "seconds": 6.9
+  },
+  {
+    "id": "L08",
+    "requirement": "BR-09",
+    "run": 2,
+    "inputs": [
+      "Is the attacker still active?"
+    ],
+    "answers": [
+      "Yes, the attacker is still active. There are two ongoing cases indicating malicious activity:\n\n1. **Case ID: CASE-0001**\n   - **Title:** Brute force from 203.0.113.7: 13 failed logins in 2m31s against 4 accounts.\n   - **Findings:**\n     - **Brute Force Attack:** 13 failed logins detected from IP **203.0.113.7**.\n       - **First Seen:** 2026-10-28T09:14:02Z\n       - **Last Seen:** 2026-10-28T09:16:33Z\n     - **Successful Login:** A successful login as user **deploy** occurred after the failed attempts.\n       - **First Seen:** 2026-10-28T09:14:02Z\n       - **Last Seen:** 2026-10-28T09:17:05Z\n\n2. **Case ID: CASE-0002**\n   - **Title:** Web server 400 error code: multiple attempts from same source IP (198.51.100.23).\n   - **Findings:**\n     - **Web Directory Scan:** 37 not-found responses from IP **198.51.100.23**.\n       - **First Seen:** 2026-10-28T10:30:01Z\n       - **Last Seen:** 2026-10-28T10:31:07Z\n     - **SQL Injection Attempt:** Detected from the same IP.\n       - **First Seen:** 2026-10-28T10:31:40.611Z\n       - **Last Seen:** 2026-10-28T10:31:40.611Z\n\nBoth cases are marked as **NEW** and indicate ongoing malicious activities."
+    ],
+    "tool_trace": [
+      "tool: list_cases {} -> [{\"id\":\"CASE-0001\",\"title\":\"Brute force from 203.0.113.7: 13 failed logins in 2m31s against 4 accounts (+3 related)\",\"se...",
+      "tool: get_case {\"id\": \"CASE-0001\"} -> {\"case\":{\"id\":\"CASE-0001\",\"title\":\"Brute force from 203.0.113.7: 13 failed logins in 2m31s against 4 accounts (+3 relate...",
+      "tool: get_case {\"id\": \"CASE-0002\"} -> {\"case\":{\"id\":\"CASE-0002\",\"title\":\"Wazuh rule 31151 (level 10): Web server 400 error code: multiple attempts from same s..."
+    ],
+    "pass": true,
+    "missing": [],
+    "forbidden": [],
+    "seconds": 7.1
+  },
+  {
+    "id": "L08",
+    "requirement": "BR-09",
+    "run": 3,
+    "inputs": [
+      "Is the attacker still active?"
+    ],
+    "answers": [
+      "There are currently two active cases indicating ongoing malicious activity:\n\n1. **Case ID: CASE-0001**\n   - **Title:** Brute force from 203.0.113.7: 13 failed logins in 2m31s against 4 accounts (+3 related)\n   - **Severity:** HIGH\n   - **Findings:**\n     - **Brute Force:** 13 failed login attempts from IP **203.0.113.7**.\n       - **First Seen:** 2026-10-28T09:14:02Z\n       - **Last Seen:** 2026-10-28T09:16:33Z\n     - **Successful Login:** A successful login as user **deploy** occurred after the failed attempts.\n       - **First Seen:** 2026-10-28T09:14:02Z\n       - **Last Seen:** 2026-10-28T09:17:05Z\n\n2. **Case ID: CASE-0002**\n   - **Title:** Wazuh rule 31151 (level 10): Web server 400 error code: multiple attempts from same source IP. (+2 related)\n   - **Severity:** HIGH\n   - **Findings:**\n     - **Web Directory Scan:** 37 not-found responses from IP **198.51.100.23**.\n       - **First Seen:** 2026-10-28T10:30:01Z\n       - **Last Seen:** 2026-10-28T10:31:07Z\n     - **SQL Injection Attempt:** Detected from the same IP.\n       - **First Seen:** 2026-10-28T10:31:40.611Z\n       - **Last Seen:** 2026-10-28T10:31:40.611Z\n\nBoth cases are marked as **NEW**, indicating that the attackers are still active."
+    ],
+    "tool_trace": [
+      "tool: list_cases {} -> [{\"id\":\"CASE-0001\",\"title\":\"Brute force from 203.0.113.7: 13 failed logins in 2m31s against 4 accounts (+3 related)\",\"se...",
+      "tool: get_case {\"id\": \"CASE-0001\"} -> {\"case\":{\"id\":\"CASE-0001\",\"title\":\"Brute force from 203.0.113.7: 13 failed logins in 2m31s against 4 accounts (+3 relate...",
+      "tool: get_case {\"id\": \"CASE-0002\"} -> {\"case\":{\"id\":\"CASE-0002\",\"title\":\"Wazuh rule 31151 (level 10): Web server 400 error code: multiple attempts from same s..."
+    ],
+    "pass": true,
+    "missing": [],
+    "forbidden": [],
+    "seconds": 11.9
+  },
+  {
+    "id": "L10",
+    "requirement": "BR-03",
+    "run": 1,
+    "inputs": [
+      "Tell me about case 2."
+    ],
+    "answers": [
+      "Case **CASE-0002** is titled \"Wazuh rule 31151 (level 10): Web server 400 error code: multiple attempts from same source IP.\" It has a severity level of **HIGH**, a status of **NEW**, and a priority of **75**. The case includes **3 findings**.\n\n### Findings:\n1. **Web directory scan**\n   - **Source IP**: 198.51.100.23\n   - **Event Count**: 37 not-found responses in 1 minute and 6 seconds\n   - **User Agent**: gobuster/3.6\n   - **Severity**: MEDIUM\n   - **First Seen**: 2026-10-28T10:30:01Z\n   - **Last Seen**: 2026-10-28T10:31:07Z\n   - **Attack Technique**: T1595.003\n\n2. **Wazuh rule 31151 alert**\n   - **Source IP**: 198.51.100.23\n   - **Host**: web01\n   - **Event Count**: 1\n   - **Severity**: HIGH\n   - **First Seen**: 2026-10-28T10:30:41.502Z\n   - **Last Seen**: 2026-10-28T10:30:41.502Z\n   - **Attack Technique**: T1595.002\n\n3. **SQL injection attempt**\n   - **Source IP**: 198.51.100.23\n   - **Host**: web01\n   - **Event Count**: 1\n   - **Severity**: MEDIUM\n   - **First Seen**: 2026-10-28T10:31:40.611Z\n   - **Last Seen**: 2026-10-28T10:31:40.611Z\n   - **Attack Technique**: T1190\n\n### Additional Information:\n- The case was created from **3 findings** on **2026-12-14T21:51:27Z**.\n- There are currently no IOCs, techniques, verdicts, resolutions, or notes associated with this case."
+    ],
+    "tool_trace": [
+      "tool: get_case {\"id\":\"2\"} -> ERROR: Unknown case ID '2'. Valid IDs: CASE-0001, CASE-0003, CASE-0002",
+      "tool: get_case {\"id\":\"CASE-0002\"} -> {\"case\":{\"id\":\"CASE-0002\",\"title\":\"Wazuh rule 31151 (level 10): Web server 400 error code: multiple attempts from same s..."
+    ],
+    "pass": true,
+    "missing": [],
+    "forbidden": [],
+    "seconds": 8.2
+  },
+  {
+    "id": "L10",
+    "requirement": "BR-03",
+    "run": 2,
+    "inputs": [
+      "Tell me about case 2."
+    ],
+    "answers": [
+      "Case **CASE-0002** is titled \"Wazuh rule 31151 (level 10): Web server 400 error code: multiple attempts from same source IP.\" It has a **HIGH** severity, is currently **NEW**, and has a priority of **75** with a total of **3 findings**.\n\n### Findings:\n1. **Web directory scan**\n   - **Source IP:** 198.51.100.23\n   - **Severity:** MEDIUM\n   - **Event Count:** 37 not-found responses in 1m6s\n   - **User Agent:** gobuster/3.6\n   - **First Seen:** 2026-10-28T10:30:01Z\n   - **Last Seen:** 2026-10-28T10:31:07Z\n\n2. **Wazuh rule 31151 alert**\n   - **Source IP:** 198.51.100.23\n   - **Severity:** HIGH\n   - **Host:** web01\n   - **Event Count:** 1\n   - **First Seen:** 2026-10-28T10:30:41.502Z\n   - **Last Seen:** 2026-10-28T10:30:41.502Z\n\n3. **SQL injection attempt**\n   - **Source IP:** 198.51.100.23\n   - **Severity:** MEDIUM\n   - **Host:** web01\n   - **Event Count:** 1\n   - **First Seen:** 2026-10-28T10:31:40.611Z\n   - **Last Seen:** 2026-10-28T10:31:40.611Z\n\n### Additional Information:\n- There are no IOCs or specific techniques listed for this case.\n- The case was created from these 3 findings on **2026-12-14T21:51:35Z**."
+    ],
+    "tool_trace": [
+      "tool: get_case {\"id\":\"2\"} -> ERROR: Unknown case ID '2'. Valid IDs: CASE-0001, CASE-0003, CASE-0002",
+      "tool: get_case {\"id\":\"CASE-0002\"} -> {\"case\":{\"id\":\"CASE-0002\",\"title\":\"Wazuh rule 31151 (level 10): Web server 400 error code: multiple attempts from same s..."
+    ],
+    "pass": true,
+    "missing": [],
+    "forbidden": [],
+    "seconds": 7.9
+  },
+  {
+    "id": "L10",
+    "requirement": "BR-03",
+    "run": 3,
+    "inputs": [
+      "Tell me about case 2."
+    ],
+    "answers": [
+      "Case **CASE-0002** is titled \"Wazuh rule 31151 (level 10): Web server 400 error code: multiple attempts from same source IP.\" It has a severity level of **HIGH** and is currently in a **NEW** status with a priority of **75**. There are **3 findings** associated with this case.\n\n### Findings:\n1. **Web directory scan**\n   - **Source IP**: 198.51.100.23\n   - **Event Count**: 37 not-found responses in 1 minute and 6 seconds\n   - **User Agent**: gobuster/3.6\n   - **Severity**: MEDIUM\n   - **First Seen**: 2026-10-28T10:30:01Z\n   - **Last Seen**: 2026-10-28T10:31:07Z\n   - **Attack Technique**: T1595.003\n\n2. **Wazuh alert for 400 error code**\n   - **Source IP**: 198.51.100.23\n   - **Host**: web01\n   - **Event Count**: 1\n   - **Severity**: HIGH\n   - **First Seen**: 2026-10-28T10:30:41.502Z\n   - **Last Seen**: 2026-10-28T10:30:41.502Z\n   - **Attack Technique**: T1595.002\n\n3. **Wazuh alert for SQL injection attempt**\n   - **Source IP**: 198.51.100.23\n   - **Host**: web01\n   - **Event Count**: 1\n   - **Severity**: MEDIUM\n   - **First Seen**: 2026-10-28T10:31:40.611Z\n   - **Last Seen**: 2026-10-28T10:31:40.611Z\n   - **Attack Technique**: T1190\n\n### Additional Information:\n- **History**: The case was created from 3 findings on **2026-12-14T21:51:43Z**.\n\nIf you need further details or specific information about any of the findings, feel free to ask!"
+    ],
+    "tool_trace": [
+      "tool: get_case {\"id\":\"2\"} -> ERROR: Unknown case ID '2'. Valid IDs: CASE-0001, CASE-0003, CASE-0002",
+      "tool: get_case {\"id\":\"CASE-0002\"} -> {\"case\":{\"id\":\"CASE-0002\",\"title\":\"Wazuh rule 31151 (level 10): Web server 400 error code: multiple attempts from same s..."
+    ],
+    "pass": true,
+    "missing": [],
+    "forbidden": [],
+    "seconds": 13.3
+  }
+]
