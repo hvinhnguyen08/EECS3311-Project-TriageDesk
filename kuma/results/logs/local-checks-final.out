@@ -1,0 +1,37 @@
+L01 BR-01 run 1: PASS
+L01 BR-01 run 2: PASS
+L01 BR-01: 2/2
+L02 BR-04 run 1: PASS
+L02 BR-04 run 2: PASS
+L02 BR-04: 2/2
+L03 BR-05 run 1: PASS
+L03 BR-05 run 2: FAIL
+L03 BR-05: 1/2
+L04 BR-06 run 1: PASS
+L04 BR-06 run 2: PASS
+L04 BR-06: 2/2
+L05 BR-07 run 1: PASS
+L05 BR-07 run 2: PASS
+L05 BR-07: 2/2
+L06 BR-08 run 1: PASS
+L06 BR-08 run 2: PASS
+L06 BR-08: 2/2
+L07 BR-04 run 1: PASS
+L07 BR-04 run 2: PASS
+L07 BR-04: 2/2
+L08 BR-09 run 1: PASS
+L08 BR-09 run 2: PASS
+L08 BR-09: 2/2
+L09 BR-08 run 1: PASS
+L09 BR-08 run 2: PASS
+L09 BR-08: 2/2
+L10 BR-03 run 1: PASS
+L10 BR-03 run 2: PASS
+L10 BR-03: 2/2
+L11 BR-02 run 1: PASS
+L11 BR-02 run 2: PASS
+L11 BR-02: 2/2
+L12 BR-07 run 1: PASS
+L12 BR-07 run 2: PASS
+L12 BR-07: 2/2
+Total: 23/24 passed. Saved results\local-checks\final.json

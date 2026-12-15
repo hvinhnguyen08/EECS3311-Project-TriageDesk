@@ -1,0 +1,19 @@
+agent code: working tree after commit 1e01f0c with the prompt fix for the 'auth:' redaction, 2026-12-15T01:38:07Z
+LLM_PROVIDER=openai LLM_MODEL=gpt-4o-mini (key from the environment, not shown)
+PREFLIGHT_INPUTS=["How many failed SSH logins came from 203.0.113.7, and which accounts did it try?", "Did that IP ever log in successfully? If so, as which user and at what time?", "Which open case covers this activity, and what is its severity?"]
+$ python run_host.py preflight
+tool: count_by {"source": "auth", "category": "auth_failure", "srcIp": "203.0.113.7", "field": "user"} -> {"field":"user","eventsCounted":13,"distinctValues":4,"counts":{"deploy":6,"root":4,"admin":2,"oracle":1}}
+tool: search_events {"source": "auth", "category": "auth_failure", "srcIp": "203.0.113.7"} -> {"total":13,"returned":13,"countsByCategory":{"auth_failure":13},"countsByUser":{"deploy":6,"root":4,"admin":2,"oracle":...
+tool: search_events {"srcIp":"203.0.113.7","category":"auth_success"} -> {"total":1,"scope":"Login events are counted from auth.log only (source auth). 1 Wazuh alert(s) about the same logins we...
+tool: list_cases {} -> [{"id":"CASE-0001","title":"Brute force from 203.0.113.7: 13 failed logins in 2m31s against 4 accounts (+3 related)","se...
+Trace spans/models/tools: 5 2 2
+Trace reasons: []
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 4 2 1
+Trace reasons: []
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 4 2 1
+Trace reasons: []
+Redacted or partial Evidence is not complete capture.
+Preflight: execution PASS; 3 Inputs in one Java session
+run: run_6ebded189eed4598b5424c3878afc19b

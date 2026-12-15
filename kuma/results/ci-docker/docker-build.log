@@ -1,0 +1,251 @@
+$ docker version
+client 29.4.2 server 29.4.2
+$ docker build -t java-agent-eval:course .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 617B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-jammy
+#2 ...
+
+#3 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-jammy
+#2 DONE 0.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 164B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 15.80MB 0.1s done
+#5 DONE 0.1s
+
+#6 [1/8] FROM docker.io/library/eclipse-temurin:21-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+#6 resolve docker.io/library/eclipse-temurin:21-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c 0.0s done
+#6 sha256:b9cd575e7f89de95cc5a36183dc40a21f687cb5c9f603ca630b305dd3b9e8c4b 2.46kB / 2.46kB 0.1s done
+#6 sha256:749e502be718823daf5192e189cf1380aa5a146a59eac9dd3a9d8196f980ca37 158B / 158B 0.2s done
+#6 sha256:68f657798055abe586051d26fadd8a6c8e3156eb624fb696da94f4a1603dca7d 0B / 53.23MB 0.2s
+#6 sha256:50dab4226804d325b94a3bcea69be8a2d0241a6f8de3f79c3a14df45da56d594 0B / 16.13MB 0.2s
+#6 sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028 1.05MB / 30.07MB 0.2s
+#6 sha256:68f657798055abe586051d26fadd8a6c8e3156eb624fb696da94f4a1603dca7d 13.63MB / 53.23MB 0.3s
+#6 sha256:50dab4226804d325b94a3bcea69be8a2d0241a6f8de3f79c3a14df45da56d594 4.19MB / 16.13MB 0.3s
+#6 sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028 30.07MB / 30.07MB 0.3s
+#6 sha256:68f657798055abe586051d26fadd8a6c8e3156eb624fb696da94f4a1603dca7d 53.23MB / 53.23MB 0.5s
+#6 sha256:50dab4226804d325b94a3bcea69be8a2d0241a6f8de3f79c3a14df45da56d594 16.13MB / 16.13MB 0.5s
+#6 sha256:50dab4226804d325b94a3bcea69be8a2d0241a6f8de3f79c3a14df45da56d594 16.13MB / 16.13MB 0.6s done
+#6 sha256:68f657798055abe586051d26fadd8a6c8e3156eb624fb696da94f4a1603dca7d 53.23MB / 53.23MB 0.9s done
+#6 sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028 30.07MB / 30.07MB 0.6s done
+#6 extracting sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028
+#6 extracting sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028 0.6s done
+#6 DONE 1.6s
+
+#6 [1/8] FROM docker.io/library/eclipse-temurin:21-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+#6 extracting sha256:50dab4226804d325b94a3bcea69be8a2d0241a6f8de3f79c3a14df45da56d594
+#6 extracting sha256:50dab4226804d325b94a3bcea69be8a2d0241a6f8de3f79c3a14df45da56d594 0.4s done
+#6 DONE 2.0s
+
+#6 [1/8] FROM docker.io/library/eclipse-temurin:21-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+#6 extracting sha256:68f657798055abe586051d26fadd8a6c8e3156eb624fb696da94f4a1603dca7d
+#6 extracting sha256:68f657798055abe586051d26fadd8a6c8e3156eb624fb696da94f4a1603dca7d 0.6s done
+#6 DONE 2.5s
+
+#6 [1/8] FROM docker.io/library/eclipse-temurin:21-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+#6 extracting sha256:749e502be718823daf5192e189cf1380aa5a146a59eac9dd3a9d8196f980ca37 0.1s done
+#6 extracting sha256:b9cd575e7f89de95cc5a36183dc40a21f687cb5c9f603ca630b305dd3b9e8c4b 0.1s done
+#6 DONE 2.7s
+
+#7 [2/8] RUN apt-get update && apt-get install -y --no-install-recommends python3-venv     && rm -rf /var/lib/apt/lists/*
+#7 0.474 Get:1 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+#7 0.482 Get:2 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+#7 1.250 Get:3 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [110 kB]
+#7 1.341 Get:4 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+#7 1.511 Get:5 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4,662 kB]
+#7 1.549 Get:6 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+#7 1.759 Get:7 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+#7 1.874 Get:8 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1,792 kB]
+#7 2.266 Get:9 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+#7 2.334 Get:10 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [8,311 kB]
+#7 2.802 Get:11 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1,382 kB]
+#7 3.250 Get:12 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+#7 3.264 Get:13 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4,976 kB]
+#7 3.543 Get:14 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1,677 kB]
+#7 3.630 Get:15 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [104 kB]
+#7 3.632 Get:16 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8,613 kB]
+#7 4.099 Get:17 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
+#7 4.100 Get:18 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+#7 4.372 Fetched 50.3 MB in 4s (12.0 MB/s)
+#7 4.372 Reading package lists...
+#7 5.313 Reading package lists...
+#7 6.220 Building dependency tree...
+#7 6.445 Reading state information...
+#7 6.604 The following additional packages will be installed:
+#7 6.604   libexpat1 libmpdec3 libpython3-stdlib libpython3.10-minimal
+#7 6.605   libpython3.10-stdlib media-types python3 python3-distutils python3-lib2to3
+#7 6.605   python3-minimal python3-pip-whl python3-setuptools-whl python3.10
+#7 6.605   python3.10-minimal python3.10-venv
+#7 6.606 Suggested packages:
+#7 6.606   python3-doc python3-tk python3.10-doc binutils binfmt-support
+#7 6.688 The following NEW packages will be installed:
+#7 6.688   libmpdec3 libpython3-stdlib libpython3.10-minimal libpython3.10-stdlib
+#7 6.689   media-types python3 python3-distutils python3-lib2to3 python3-minimal
+#7 6.689   python3-pip-whl python3-setuptools-whl python3-venv python3.10
+#7 6.689   python3.10-minimal python3.10-venv
+#7 6.690 The following packages will be upgraded:
+#7 6.690   libexpat1
+#7 7.117 1 upgraded, 15 newly installed, 0 to remove and 26 not upgraded.
+#7 7.117 Need to get 8,411 kB of archives.
+#7 7.117 After this operation, 25.0 MB of additional disk space will be used.
+#7 7.117 Get:1 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpython3.10-minimal amd64 3.10.12-1~22.04.19 [817 kB]
+#7 8.095 Get:2 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libexpat1 amd64 2.4.7-1ubuntu0.13 [104 kB]
+#7 8.106 Get:3 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3.10-minimal amd64 3.10.12-1~22.04.19 [2,270 kB]
+#7 8.382 Get:4 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3-minimal amd64 3.10.6-1~22.04.1 [24.3 kB]
+#7 8.383 Get:5 http://archive.ubuntu.com/ubuntu jammy/main amd64 media-types all 7.0.0 [25.5 kB]
+#7 8.384 Get:6 http://archive.ubuntu.com/ubuntu jammy/main amd64 libmpdec3 amd64 2.5.1-2build2 [86.8 kB]
+#7 8.389 Get:7 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpython3.10-stdlib amd64 3.10.12-1~22.04.19 [1,851 kB]
+#7 8.491 Get:8 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3.10 amd64 3.10.12-1~22.04.19 [508 kB]
+#7 8.512 Get:9 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpython3-stdlib amd64 3.10.6-1~22.04.1 [6,812 B]
+#7 8.513 Get:10 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3 amd64 3.10.6-1~22.04.1 [22.8 kB]
+#7 8.513 Get:11 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3-lib2to3 all 3.10.8-1~22.04 [77.6 kB]
+#7 8.516 Get:12 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3-distutils all 3.10.8-1~22.04 [139 kB]
+#7 8.521 Get:13 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 python3-pip-whl all 22.0.2+dfsg-1ubuntu0.7 [1,683 kB]
+#7 8.654 Get:14 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 python3-setuptools-whl all 59.6.0-1.2ubuntu0.22.04.3 [789 kB]
+#7 8.667 Get:15 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 python3.10-venv amd64 3.10.12-1~22.04.19 [5,726 B]
+#7 8.668 Get:16 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 python3-venv amd64 3.10.6-1~22.04.1 [1,042 B]
+#7 8.764 debconf: delaying package configuration, since apt-utils is not installed
+#7 8.792 Fetched 8,411 kB in 2s (4,265 kB/s)
+#7 8.805 Selecting previously unselected package libpython3.10-minimal:amd64.
+#7 8.805 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7914 files and directories currently installed.)
+#7 8.813 Preparing to unpack .../libpython3.10-minimal_3.10.12-1~22.04.19_amd64.deb ...
+#7 8.814 Unpacking libpython3.10-minimal:amd64 (3.10.12-1~22.04.19) ...
+#7 8.882 Preparing to unpack .../libexpat1_2.4.7-1ubuntu0.13_amd64.deb ...
+#7 8.884 Unpacking libexpat1:amd64 (2.4.7-1ubuntu0.13) over (2.4.7-1ubuntu0.10) ...
+#7 8.902 Selecting previously unselected package python3.10-minimal.
+#7 8.905 Preparing to unpack .../python3.10-minimal_3.10.12-1~22.04.19_amd64.deb ...
+#7 8.908 Unpacking python3.10-minimal (3.10.12-1~22.04.19) ...
+#7 8.944 Setting up libpython3.10-minimal:amd64 (3.10.12-1~22.04.19) ...
+#7 8.947 Setting up libexpat1:amd64 (2.4.7-1ubuntu0.13) ...
+#7 8.949 Setting up python3.10-minimal (3.10.12-1~22.04.19) ...
+#7 9.378 Selecting previously unselected package python3-minimal.
+#7 9.378 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 8210 files and directories currently installed.)
+#7 9.386 Preparing to unpack .../0-python3-minimal_3.10.6-1~22.04.1_amd64.deb ...
+#7 9.403 Unpacking python3-minimal (3.10.6-1~22.04.1) ...
+#7 9.419 Selecting previously unselected package media-types.
+#7 9.422 Preparing to unpack .../1-media-types_7.0.0_all.deb ...
+#7 9.422 Unpacking media-types (7.0.0) ...
+#7 9.434 Selecting previously unselected package libmpdec3:amd64.
+#7 9.436 Preparing to unpack .../2-libmpdec3_2.5.1-2build2_amd64.deb ...
+#7 9.437 Unpacking libmpdec3:amd64 (2.5.1-2build2) ...
+#7 9.448 Selecting previously unselected package libpython3.10-stdlib:amd64.
+#7 9.451 Preparing to unpack .../3-libpython3.10-stdlib_3.10.12-1~22.04.19_amd64.deb ...
+#7 9.451 Unpacking libpython3.10-stdlib:amd64 (3.10.12-1~22.04.19) ...
+#7 9.533 Selecting previously unselected package python3.10.
+#7 9.536 Preparing to unpack .../4-python3.10_3.10.12-1~22.04.19_amd64.deb ...
+#7 9.536 Unpacking python3.10 (3.10.12-1~22.04.19) ...
+#7 9.549 Selecting previously unselected package libpython3-stdlib:amd64.
+#7 9.552 Preparing to unpack .../5-libpython3-stdlib_3.10.6-1~22.04.1_amd64.deb ...
+#7 9.552 Unpacking libpython3-stdlib:amd64 (3.10.6-1~22.04.1) ...
+#7 9.570 Setting up python3-minimal (3.10.6-1~22.04.1) ...
+#7 9.674 Selecting previously unselected package python3.
+#7 9.674 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 8612 files and directories currently installed.)
+#7 9.682 Preparing to unpack .../0-python3_3.10.6-1~22.04.1_amd64.deb ...
+#7 9.703 Unpacking python3 (3.10.6-1~22.04.1) ...
+#7 9.726 Selecting previously unselected package python3-lib2to3.
+#7 9.729 Preparing to unpack .../1-python3-lib2to3_3.10.8-1~22.04_all.deb ...
+#7 9.729 Unpacking python3-lib2to3 (3.10.8-1~22.04) ...
+#7 9.784 Selecting previously unselected package python3-distutils.
+#7 9.787 Preparing to unpack .../2-python3-distutils_3.10.8-1~22.04_all.deb ...
+#7 9.788 Unpacking python3-distutils (3.10.8-1~22.04) ...
+#7 9.811 Selecting previously unselected package python3-pip-whl.
+#7 9.813 Preparing to unpack .../3-python3-pip-whl_22.0.2+dfsg-1ubuntu0.7_all.deb ...
+#7 9.814 Unpacking python3-pip-whl (22.0.2+dfsg-1ubuntu0.7) ...
+#7 9.830 Selecting previously unselected package python3-setuptools-whl.
+#7 9.833 Preparing to unpack .../4-python3-setuptools-whl_59.6.0-1.2ubuntu0.22.04.3_all.deb ...
+#7 9.833 Unpacking python3-setuptools-whl (59.6.0-1.2ubuntu0.22.04.3) ...
+#7 9.847 Selecting previously unselected package python3.10-venv.
+#7 9.849 Preparing to unpack .../5-python3.10-venv_3.10.12-1~22.04.19_amd64.deb ...
+#7 9.850 Unpacking python3.10-venv (3.10.12-1~22.04.19) ...
+#7 9.875 Selecting previously unselected package python3-venv.
+#7 9.878 Preparing to unpack .../6-python3-venv_3.10.6-1~22.04.1_amd64.deb ...
+#7 9.878 Unpacking python3-venv (3.10.6-1~22.04.1) ...
+#7 9.895 Setting up media-types (7.0.0) ...
+#7 9.909 Setting up python3-setuptools-whl (59.6.0-1.2ubuntu0.22.04.3) ...
+#7 9.911 Setting up python3-pip-whl (22.0.2+dfsg-1ubuntu0.7) ...
+#7 9.912 Setting up libmpdec3:amd64 (2.5.1-2build2) ...
+#7 9.914 Setting up libpython3.10-stdlib:amd64 (3.10.12-1~22.04.19) ...
+#7 9.916 Setting up libpython3-stdlib:amd64 (3.10.6-1~22.04.1) ...
+#7 9.918 Setting up python3.10 (3.10.12-1~22.04.19) ...
+#7 10.34 Setting up python3 (3.10.6-1~22.04.1) ...
+#7 10.35 running python rtupdate hooks for python3.10...
+#7 10.35 running python post-rtupdate hooks for python3.10...
+#7 10.41 Setting up python3-lib2to3 (3.10.8-1~22.04) ...
+#7 10.48 Setting up python3-distutils (3.10.8-1~22.04) ...
+#7 10.67 Setting up python3.10-venv (3.10.12-1~22.04.19) ...
+#7 10.70 Setting up python3-venv (3.10.6-1~22.04.1) ...
+#7 10.70 Processing triggers for libc-bin (2.35-0ubuntu3.18) ...
+#7 DONE 13.2s
+
+#8 [3/8] RUN python3 -m venv /opt/runner
+#8 DONE 2.4s
+
+#9 [4/8] WORKDIR /lesson
+#9 DONE 0.0s
+
+#10 [5/8] RUN python -m pip install --no-cache-dir "kuma-defuzex[otlp]==0.3.10"
+#10 0.517 Collecting kuma-defuzex[otlp]==0.3.10
+#10 0.563   Downloading kuma_defuzex-0.3.10-py3-none-any.whl (369 kB)
+#10 0.594      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 369.6/369.6 KB 12.8 MB/s eta 0:00:00
+#10 0.687 Collecting PyYAML<7,>=6.0.2
+#10 0.695   Downloading pyyaml-6.0.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (799 kB)
+#10 0.733      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 799.5/799.5 KB 21.6 MB/s eta 0:00:00
+#10 0.774 Collecting jsonschema<5,>=4.23
+#10 0.783   Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+#10 0.785      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 KB 213.0 MB/s eta 0:00:00
+#10 0.824 Collecting opentelemetry-proto<2,>=1.30
+#10 0.832   Downloading opentelemetry_proto-1.46.1-py3-none-any.whl (72 kB)
+#10 0.834      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.5/72.5 KB 70.8 MB/s eta 0:00:00
+#10 0.863 Collecting jsonschema-specifications>=2023.03.6
+#10 0.870   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#10 0.893 Collecting attrs>=22.2.0
+#10 0.900   Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#10 0.903      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 KB 57.0 MB/s eta 0:00:00
+#10 1.435 Collecting rpds-py>=0.25.0
+#10 1.443   Downloading rpds_py-0.30.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (390 kB)
+#10 1.459      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 390.5/390.5 KB 28.0 MB/s eta 0:00:00
+#10 1.501 Collecting referencing>=0.28.4
+#10 1.509   Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#10 1.792 Collecting protobuf<8.0,>=5.0
+#10 1.802   Downloading protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+#10 1.815      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 360.7/360.7 KB 30.5 MB/s eta 0:00:00
+#10 1.883 Collecting typing-extensions>=4.4.0
+#10 1.890   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#10 1.892      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 KB 320.6 MB/s eta 0:00:00
+#10 1.927 Installing collected packages: typing-extensions, rpds-py, PyYAML, protobuf, attrs, referencing, opentelemetry-proto, jsonschema-specifications, jsonschema, kuma-defuzex
+#10 2.319 Successfully installed PyYAML-6.0.5 attrs-26.1.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 kuma-defuzex-0.3.10 opentelemetry-proto-1.46.1 protobuf-7.37.0 referencing-0.37.0 rpds-py-0.30.0 typing-extensions-4.16.0
+#10 DONE 2.5s
+
+#11 [6/8] COPY evaluate.py preflight.py java_session.py local_model.py ./
+#11 DONE 0.0s
+
+#12 [7/8] COPY requirement.md my-agent.jar /workspace/
+#12 DONE 0.1s
+
+#13 [8/8] COPY samples /workspace/samples/
+#13 DONE 0.0s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 1.3s done
+#14 exporting manifest sha256:308b63d87c4ceb75c4bac85558b6b900e2c65e39aa4bd301a3091cb948f8fcbc done
+#14 exporting config sha256:882018bab44e5241509600ce19a9434752e96001f70591987591263a852f69c3 done
+#14 exporting attestation manifest sha256:786028df489af416904b51d80785b549d04c6c1659eae81bcaf31e7bb7eff01b done
+#14 exporting manifest list sha256:9509a1c7298a307de3c7d8e9c971c67fd502d46e94ea443fd0cf21b1bbdd317c done
+#14 naming to docker.io/library/java-agent-eval:course done
+#14 unpacking to docker.io/library/java-agent-eval:course
+#14 unpacking to docker.io/library/java-agent-eval:course 0.6s done
+#14 DONE 2.0s
+$ docker image inspect java-agent-eval:course
+id sha256:9509a1c7298a307de3c7d8e9c971c67fd502d46e94ea443fd0cf21b1bbdd317c created 2026-12-15T01:40:34.928317623Z size 134398035

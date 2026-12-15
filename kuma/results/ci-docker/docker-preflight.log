@@ -1,0 +1,17 @@
+commit f7c3441c11c27fb056cec8d305530176b4f7dfc1
+PREFLIGHT_INPUTS=["How many failed SSH logins came from 203.0.113.7, and which accounts did it try?", "Did that IP ever log in successfully? If so, as which user and at what time?", "Which open case covers this activity, and what is its severity?"]
+LLM_PROVIDER=mock
+$ docker run --rm -e PREFLIGHT_INPUTS -e LLM_PROVIDER --mount type=bind,source=$PWD/results,target=/results java-agent-eval:course python preflight.py
+tool: count_by {"field":"srcIp","top":5} -> {"field":"srcIp","eventsCounted":81,"distinctValues":6,"counts":{"198.51.100.23":42,"203.0.113.7":20,"192.168.1.20":9,"1...
+Trace spans/models/tools: 4 2 1
+Trace reasons: []
+Redacted or partial Evidence is not complete capture.
+tool: count_by {"field":"srcIp","top":5} -> {"field":"srcIp","eventsCounted":81,"distinctValues":6,"counts":{"198.51.100.23":42,"203.0.113.7":20,"192.168.1.20":9,"1...
+Trace spans/models/tools: 4 2 1
+Trace reasons: []
+Redacted or partial Evidence is not complete capture.
+tool: count_by {"field":"srcIp","top":5} -> {"field":"srcIp","eventsCounted":81,"distinctValues":6,"counts":{"198.51.100.23":42,"203.0.113.7":20,"192.168.1.20":9,"1...
+Trace spans/models/tools: 4 2 1
+Trace reasons: []
+Redacted or partial Evidence is not complete capture.
+Preflight: execution PASS; 3 Inputs in one Java session

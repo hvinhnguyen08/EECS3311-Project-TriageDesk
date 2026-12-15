@@ -1,0 +1,5 @@
+$ python check_kuma.py   (2026-12-15T01:36:40Z)
+KUMA version: 0.3.10
+Local check: PASS
+Score: 100/100
+Reason: Output exactly matched the published rule.
