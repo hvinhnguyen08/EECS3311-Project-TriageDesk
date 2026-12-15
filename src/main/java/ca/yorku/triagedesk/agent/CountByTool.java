@@ -50,6 +50,7 @@ public class CountByTool implements Tool {
         }
         int top = ToolArgs.takeInt(criteria, "top", DEFAULT_TOP, MAX_TOP);
         EventToolSupport.requireKnownBatch(store, criteria);
+        String loginNote = EventToolSupport.countLoginsOnce(store, criteria);
         Map<String, Integer> counts = store.countBy(field.strip(), criteria);
 
         Map<String, Integer> topCounts = new LinkedHashMap<>();
@@ -63,6 +64,9 @@ public class CountByTool implements Tool {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("field", field.strip());
         result.put("eventsCounted", total);
+        if (loginNote != null) {
+            result.put("scope", loginNote);
+        }
         result.put("distinctValues", counts.size());
         result.put("counts", topCounts);
         if (counts.isEmpty() && !EventStore.FIELDS.contains(field.strip())) {

@@ -1,0 +1,243 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< ca.yorku.eecs3311:triagedesk >--------------------
+[INFO] Building TriageDesk 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ triagedesk ---
+[INFO] argLine set to -javaagent:C:\\Users\\Admin\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=V:\\YorkU\\EECS3311-Project-TriageDesk\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ triagedesk ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ triagedesk ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ triagedesk ---
+[INFO] skip non existing resourceDirectory V:\YorkU\EECS3311-Project-TriageDesk\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ triagedesk ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ triagedesk ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running ca.yorku.triagedesk.agent.AgentToolsBoundaryTest
+[INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.908 s -- in ca.yorku.triagedesk.agent.AgentToolsBoundaryTest
+[INFO] Running ca.yorku.triagedesk.agent.CaseToolsTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.097 s -- in ca.yorku.triagedesk.agent.CaseToolsTest
+[INFO] Running ca.yorku.triagedesk.agent.EventToolsTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in ca.yorku.triagedesk.agent.EventToolsTest
+[INFO] Running ca.yorku.triagedesk.agent.LoginCountScopeTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in ca.yorku.triagedesk.agent.LoginCountScopeTest
+[INFO] Running ca.yorku.triagedesk.agent.MockLlmClientTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in ca.yorku.triagedesk.agent.MockLlmClientTest
+[INFO] Running ca.yorku.triagedesk.agent.OpenAiClientTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.341 s -- in ca.yorku.triagedesk.agent.OpenAiClientTest
+[INFO] Running ca.yorku.triagedesk.agent.OpenAiReplyParsingTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in ca.yorku.triagedesk.agent.OpenAiReplyParsingTest
+[INFO] Running ca.yorku.triagedesk.agent.SearchCountsSummaryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in ca.yorku.triagedesk.agent.SearchCountsSummaryTest
+[INFO] Running ca.yorku.triagedesk.agent.SearchEventsLimitBoundaryTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in ca.yorku.triagedesk.agent.SearchEventsLimitBoundaryTest
+[INFO] Running ca.yorku.triagedesk.agent.SocAgentLoopBoundaryTest
+[INFO] Tests run: 38, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.219 s -- in ca.yorku.triagedesk.agent.SocAgentLoopBoundaryTest
+[INFO] Running ca.yorku.triagedesk.agent.SocAgentLoopTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in ca.yorku.triagedesk.agent.SocAgentLoopTest
+[INFO] Running ca.yorku.triagedesk.agent.SocAgentOutputParsingTest
+[INFO] Tests run: 69, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.354 s -- in ca.yorku.triagedesk.agent.SocAgentOutputParsingTest
+[INFO] Running ca.yorku.triagedesk.agent.SocAgentTasksTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in ca.yorku.triagedesk.agent.SocAgentTasksTest
+[INFO] Running ca.yorku.triagedesk.agent.UnknownBatchGuardTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in ca.yorku.triagedesk.agent.UnknownBatchGuardTest
+[INFO] Running ca.yorku.triagedesk.attack.AttackMapperBoundaryTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in ca.yorku.triagedesk.attack.AttackMapperBoundaryTest
+[INFO] Running ca.yorku.triagedesk.attack.AttackMapperTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in ca.yorku.triagedesk.attack.AttackMapperTest
+[INFO] Running ca.yorku.triagedesk.casemgmt.CaseManagerGroupingBoundaryTest
+[INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.205 s -- in ca.yorku.triagedesk.casemgmt.CaseManagerGroupingBoundaryTest
+[INFO] Running ca.yorku.triagedesk.casemgmt.CaseManagerLifecycleTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in ca.yorku.triagedesk.casemgmt.CaseManagerLifecycleTest
+[INFO] Running ca.yorku.triagedesk.casemgmt.CaseManagerPersistenceTest
+[INFO] Tests run: 40, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.203 s -- in ca.yorku.triagedesk.casemgmt.CaseManagerPersistenceTest
+[INFO] Running ca.yorku.triagedesk.casemgmt.CaseManagerTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in ca.yorku.triagedesk.casemgmt.CaseManagerTest
+[INFO] Running ca.yorku.triagedesk.casemgmt.CaseStateMatrixTest
+[INFO] Tests run: 62, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in ca.yorku.triagedesk.casemgmt.CaseStateMatrixTest
+[INFO] Running ca.yorku.triagedesk.casemgmt.CaseStateTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in ca.yorku.triagedesk.casemgmt.CaseStateTest
+[INFO] Running ca.yorku.triagedesk.cli.EndToEndCliTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.959 s -- in ca.yorku.triagedesk.cli.EndToEndCliTest
+[INFO] Running ca.yorku.triagedesk.cli.TriageDeskCliMatrixTest
+[INFO] Tests run: 67, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.003 s -- in ca.yorku.triagedesk.cli.TriageDeskCliMatrixTest
+[INFO] Running ca.yorku.triagedesk.cli.TriageDeskCliTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.385 s -- in ca.yorku.triagedesk.cli.TriageDeskCliTest
+[INFO] Running ca.yorku.triagedesk.config.AppConfigBoundaryTest
+[INFO] Tests run: 36, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in ca.yorku.triagedesk.config.AppConfigBoundaryTest
+[INFO] Running ca.yorku.triagedesk.config.AppConfigTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in ca.yorku.triagedesk.config.AppConfigTest
+[INFO] Running ca.yorku.triagedesk.detect.BruteForceDetectorBoundaryTest
+[INFO] Tests run: 34, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in ca.yorku.triagedesk.detect.BruteForceDetectorBoundaryTest
+[INFO] Running ca.yorku.triagedesk.detect.BruteForceDetectorTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in ca.yorku.triagedesk.detect.BruteForceDetectorTest
+[INFO] Running ca.yorku.triagedesk.detect.DetectionEngineMatrixTest
+[INFO] Tests run: 33, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in ca.yorku.triagedesk.detect.DetectionEngineMatrixTest
+[INFO] Running ca.yorku.triagedesk.detect.DetectionEngineTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in ca.yorku.triagedesk.detect.DetectionEngineTest
+[INFO] Running ca.yorku.triagedesk.detect.SuccessAfterFailureDetectorBoundaryTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in ca.yorku.triagedesk.detect.SuccessAfterFailureDetectorBoundaryTest
+[INFO] Running ca.yorku.triagedesk.detect.SuccessAfterFailureDetectorTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in ca.yorku.triagedesk.detect.SuccessAfterFailureDetectorTest
+[INFO] Running ca.yorku.triagedesk.detect.WazuhAlertDetectorBoundaryTest
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in ca.yorku.triagedesk.detect.WazuhAlertDetectorBoundaryTest
+[INFO] Running ca.yorku.triagedesk.detect.WazuhAlertDetectorTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in ca.yorku.triagedesk.detect.WazuhAlertDetectorTest
+[INFO] Running ca.yorku.triagedesk.detect.WebScanDetectorBoundaryTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in ca.yorku.triagedesk.detect.WebScanDetectorBoundaryTest
+[INFO] Running ca.yorku.triagedesk.detect.WebScanDetectorTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in ca.yorku.triagedesk.detect.WebScanDetectorTest
+[INFO] Running ca.yorku.triagedesk.domain.CaseSnapshotTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in ca.yorku.triagedesk.domain.CaseSnapshotTest
+[INFO] Running ca.yorku.triagedesk.domain.CaseTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in ca.yorku.triagedesk.domain.CaseTest
+[INFO] Running ca.yorku.triagedesk.domain.DomainValidationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in ca.yorku.triagedesk.domain.DomainValidationTest
+[INFO] Running ca.yorku.triagedesk.domain.DomainValueBoundaryTest
+[INFO] Tests run: 52, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in ca.yorku.triagedesk.domain.DomainValueBoundaryTest
+[INFO] Running ca.yorku.triagedesk.domain.SecurityEventTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in ca.yorku.triagedesk.domain.SecurityEventTest
+[INFO] Running ca.yorku.triagedesk.eval.EvalMainTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.329 s -- in ca.yorku.triagedesk.eval.EvalMainTest
+[INFO] Running ca.yorku.triagedesk.eval.EvalTraceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s -- in ca.yorku.triagedesk.eval.EvalTraceTest
+[INFO] Running ca.yorku.triagedesk.facade.SocAssistantAiTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in ca.yorku.triagedesk.facade.SocAssistantAiTest
+[INFO] Running ca.yorku.triagedesk.facade.SocAssistantAttackTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in ca.yorku.triagedesk.facade.SocAssistantAttackTest
+[INFO] Running ca.yorku.triagedesk.facade.SocAssistantEnrichTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in ca.yorku.triagedesk.facade.SocAssistantEnrichTest
+[INFO] Running ca.yorku.triagedesk.facade.SocAssistantResponseReportTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in ca.yorku.triagedesk.facade.SocAssistantResponseReportTest
+[INFO] Running ca.yorku.triagedesk.facade.SocAssistantTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.061 s -- in ca.yorku.triagedesk.facade.SocAssistantTest
+[INFO] Running ca.yorku.triagedesk.gui.CaseControllerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.101 s -- in ca.yorku.triagedesk.gui.CaseControllerTest
+[INFO] Running ca.yorku.triagedesk.gui.CaseViewSnapshotTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.007 s -- in ca.yorku.triagedesk.gui.CaseViewSnapshotTest
+[INFO] Running ca.yorku.triagedesk.gui.DashboardAndChatControllerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in ca.yorku.triagedesk.gui.DashboardAndChatControllerTest
+[INFO] Running ca.yorku.triagedesk.gui.DashboardAndChatSnapshotTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.002 s -- in ca.yorku.triagedesk.gui.DashboardAndChatSnapshotTest
+[INFO] Running ca.yorku.triagedesk.gui.MainControllerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in ca.yorku.triagedesk.gui.MainControllerTest
+[INFO] Running ca.yorku.triagedesk.gui.MainViewSnapshotTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.002 s -- in ca.yorku.triagedesk.gui.MainViewSnapshotTest
+[INFO] Running ca.yorku.triagedesk.ingest.ApacheLogParserBoundaryTest
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in ca.yorku.triagedesk.ingest.ApacheLogParserBoundaryTest
+[INFO] Running ca.yorku.triagedesk.ingest.ApacheLogParserTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in ca.yorku.triagedesk.ingest.ApacheLogParserTest
+[INFO] Running ca.yorku.triagedesk.ingest.AuthLogParserBoundaryTest
+[INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in ca.yorku.triagedesk.ingest.AuthLogParserBoundaryTest
+[INFO] Running ca.yorku.triagedesk.ingest.AuthLogParserTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in ca.yorku.triagedesk.ingest.AuthLogParserTest
+[INFO] Running ca.yorku.triagedesk.ingest.EventStoreBoundaryTest
+[INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.128 s -- in ca.yorku.triagedesk.ingest.EventStoreBoundaryTest
+[INFO] Running ca.yorku.triagedesk.ingest.EventStoreStatusFilterTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in ca.yorku.triagedesk.ingest.EventStoreStatusFilterTest
+[INFO] Running ca.yorku.triagedesk.ingest.EventStoreTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in ca.yorku.triagedesk.ingest.EventStoreTest
+[INFO] Running ca.yorku.triagedesk.ingest.LogParserFactoryBoundaryTest
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 s -- in ca.yorku.triagedesk.ingest.LogParserFactoryBoundaryTest
+[INFO] Running ca.yorku.triagedesk.ingest.LogParserFactoryTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in ca.yorku.triagedesk.ingest.LogParserFactoryTest
+[INFO] Running ca.yorku.triagedesk.ingest.WazuhAlertParserBoundaryTest
+[INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.092 s -- in ca.yorku.triagedesk.ingest.WazuhAlertParserBoundaryTest
+[INFO] Running ca.yorku.triagedesk.ingest.WazuhAlertParserTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in ca.yorku.triagedesk.ingest.WazuhAlertParserTest
+[INFO] Running ca.yorku.triagedesk.intel.AdaptersTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 s -- in ca.yorku.triagedesk.intel.AdaptersTest
+[INFO] Running ca.yorku.triagedesk.intel.EnrichmentServiceBoundaryTest
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in ca.yorku.triagedesk.intel.EnrichmentServiceBoundaryTest
+[INFO] Running ca.yorku.triagedesk.intel.EnrichmentServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in ca.yorku.triagedesk.intel.EnrichmentServiceTest
+[INFO] Running ca.yorku.triagedesk.intel.IntelAdapterHttpMatrixTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.746 s -- in ca.yorku.triagedesk.intel.IntelAdapterHttpMatrixTest
+[INFO] Running ca.yorku.triagedesk.intel.IocExtractorBoundaryTest
+[INFO] Tests run: 72, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in ca.yorku.triagedesk.intel.IocExtractorBoundaryTest
+[INFO] Running ca.yorku.triagedesk.intel.IocExtractorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in ca.yorku.triagedesk.intel.IocExtractorTest
+[INFO] Running ca.yorku.triagedesk.report.ReportGeneratorBoundaryTest
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in ca.yorku.triagedesk.report.ReportGeneratorBoundaryTest
+[INFO] Running ca.yorku.triagedesk.report.ReportGeneratorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in ca.yorku.triagedesk.report.ReportGeneratorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[WARNING] Tests run: 1260, Failures: 0, Errors: 0, Skipped: 3
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ triagedesk ---
+[INFO] Building jar: V:\YorkU\EECS3311-Project-TriageDesk\target\triagedesk-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- shade:3.6.0:shade (default) @ triagedesk ---
+[INFO] Including io.opentelemetry:opentelemetry-sdk:jar:1.68.0 in the shaded jar.
+[INFO] Including io.opentelemetry:opentelemetry-api:jar:1.68.0 in the shaded jar.
+[INFO] Including io.opentelemetry:opentelemetry-context:jar:1.68.0 in the shaded jar.
+[INFO] Including io.opentelemetry:opentelemetry-common:jar:1.68.0 in the shaded jar.
+[INFO] Including io.opentelemetry:opentelemetry-sdk-common:jar:1.68.0 in the shaded jar.
+[INFO] Including io.opentelemetry:opentelemetry-sdk-trace:jar:1.68.0 in the shaded jar.
+[INFO] Including io.opentelemetry:opentelemetry-sdk-metrics:jar:1.68.0 in the shaded jar.
+[INFO] Including io.opentelemetry:opentelemetry-sdk-logs:jar:1.68.0 in the shaded jar.
+[INFO] Including io.opentelemetry:opentelemetry-exporter-otlp:jar:1.68.0 in the shaded jar.
+[INFO] Including io.opentelemetry:opentelemetry-exporter-otlp-common:jar:1.68.0 in the shaded jar.
+[INFO] Including io.opentelemetry:opentelemetry-exporter-common:jar:1.68.0 in the shaded jar.
+[INFO] Including io.opentelemetry:opentelemetry-exporter-sender-okhttp:jar:1.68.0 in the shaded jar.
+[INFO] Including com.squareup.okhttp3:okhttp-jvm:jar:5.5.1 in the shaded jar.
+[INFO] Including org.jetbrains.kotlin:kotlin-stdlib:jar:2.1.21 in the shaded jar.
+[INFO] Including org.jetbrains:annotations:jar:13.0 in the shaded jar.
+[INFO] Including com.squareup.okio:okio-jvm:jar:3.18.1 in the shaded jar.
+[INFO] Including org.openjfx:javafx-controls:jar:21.0.5 in the shaded jar.
+[INFO] Including org.openjfx:javafx-controls:jar:win:21.0.5 in the shaded jar.
+[INFO] Including org.openjfx:javafx-graphics:jar:21.0.5 in the shaded jar.
+[INFO] Including org.openjfx:javafx-graphics:jar:win:21.0.5 in the shaded jar.
+[INFO] Including org.openjfx:javafx-base:jar:21.0.5 in the shaded jar.
+[INFO] Including org.openjfx:javafx-base:jar:win:21.0.5 in the shaded jar.
+[INFO] Including info.picocli:picocli:jar:4.7.6 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.core:jackson-databind:jar:2.17.2 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.core:jackson-annotations:jar:2.17.2 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.core:jackson-core:jar:2.17.2 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.17.2 in the shaded jar.
+[WARNING] javafx-controls-21.0.5-win.jar, javafx-graphics-21.0.5-win.jar define 4 overlapping resources: 
+[WARNING]   - META-INF/substrate/config/reflectionconfig-aarch64-android.json
+[WARNING]   - META-INF/substrate/config/reflectionconfig-arm64-ios.json
+[WARNING]   - META-INF/substrate/config/reflectionconfig-x86_64-ios.json
+[WARNING]   - META-INF/substrate/config/resourcebundles
+[WARNING] jackson-annotations-2.17.2.jar, jackson-core-2.17.2.jar, jackson-databind-2.17.2.jar, jackson-datatype-jsr310-2.17.2.jar define 2 overlapping resources: 
+[WARNING]   - META-INF/LICENSE
+[WARNING]   - META-INF/NOTICE
+[WARNING] okhttp-jvm-5.5.1.jar, opentelemetry-exporter-common-1.68.0.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/versions/9/OSGI-INF/MANIFEST.MF
+[WARNING] javafx-base-21.0.5-win.jar, javafx-controls-21.0.5-win.jar, javafx-graphics-21.0.5-win.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/substrate/config/reflectionconfig.json
+[WARNING] maven-shade-plugin has detected that some files are
+[WARNING] present in two or more JARs. When this happens, only one
+[WARNING] single version of the file is copied to the uber jar.
+[WARNING] Usually this is not harmful and you can skip these warnings,
+[WARNING] otherwise try to manually exclude artifacts based on
+[WARNING] mvn dependency:tree -Ddetail=true and the above output.
+[WARNING] See https://maven.apache.org/plugins/maven-shade-plugin/
+[INFO] Replacing V:\YorkU\EECS3311-Project-TriageDesk\target\triagedesk.jar with V:\YorkU\EECS3311-Project-TriageDesk\target\triagedesk-0.1.0-SNAPSHOT-shaded.jar
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ triagedesk ---
+[INFO] Loading execution data file V:\YorkU\EECS3311-Project-TriageDesk\target\jacoco.exec
+[INFO] Analyzed bundle 'TriageDesk' with 98 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.153 s
+[INFO] Finished at: 2026-12-14T20:20:50-05:00
+[INFO] ------------------------------------------------------------------------

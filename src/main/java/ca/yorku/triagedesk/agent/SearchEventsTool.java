@@ -50,10 +50,14 @@ public class SearchEventsTool implements Tool {
         Map<String, String> criteria = ToolArgs.parse(argsJson);
         int limit = ToolArgs.takeInt(criteria, "limit", DEFAULT_LIMIT, MAX_LIMIT);
         EventToolSupport.requireKnownBatch(store, criteria);
+        String loginNote = EventToolSupport.countLoginsOnce(store, criteria);
         List<SecurityEvent> matches = store.search(criteria);
 
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("total", matches.size());
+        if (loginNote != null) {
+            result.put("scope", loginNote);
+        }
         result.put("returned", Math.min(limit, matches.size()));
         // Exact counts over ALL matches, so the model never tallies the listed events itself. In the hosted retest
         // (run 4f8ebe8a) the agent counted failures per user from a 16-event list by hand and got every number wrong.

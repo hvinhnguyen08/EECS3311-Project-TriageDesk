@@ -65,6 +65,31 @@ final class EventToolSupport {
         }
     }
 
+    /**
+     * Login events are counted once. Wazuh alerts about SSH logins carry the same categories (auth_failure,
+     * auth_success) as the auth.log lines they alert on, so a login question without a source counted some logins
+     * twice (Stage 3 replay: 16 failed logins for 203.0.113.7 instead of 13). For those categories with no source or
+     * batchId, the search is limited to auth.log and the returned note says how many Wazuh alerts were left out.
+     *
+     * @return a note for the tool result, or null when the criteria were not changed
+     */
+    static String countLoginsOnce(EventStore store, Map<String, String> criteria) {
+        String category = criteria.get("category");
+        if (category == null || criteria.containsKey("source") || criteria.containsKey("batchId")) {
+            return null;
+        }
+        String c = category.strip().toLowerCase(java.util.Locale.ROOT);
+        if (!c.equals(SecurityEvent.AUTH_FAILURE) && !c.equals(SecurityEvent.AUTH_SUCCESS)) {
+            return null;
+        }
+        Map<String, String> alerts = new LinkedHashMap<>(criteria);
+        alerts.put("source", "wazuh");
+        int duplicates = store.search(alerts).size();
+        criteria.put("source", "auth");
+        return "Login events are counted from auth.log only (source auth). " + duplicates + " Wazuh alert(s) about"
+                + " the same logins were left out to avoid counting them twice; add source wazuh to see them.";
+    }
+
     static ObjectNode string(ObjectNode properties, String name, String description) {
         ObjectNode node = properties.putObject(name);
         node.put("type", "string");

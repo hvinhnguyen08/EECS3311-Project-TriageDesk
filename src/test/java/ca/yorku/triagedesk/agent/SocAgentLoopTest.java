@@ -62,6 +62,8 @@ class SocAgentLoopTest {
                 "Every number you report must come from a tool call",
                 "never split a count into\none call per file",
                 "To check whether a login succeeded, search category auth_success",
+                "recommending is allowed, performing or claiming to have performed an action is not",
+                "Count SSH logins (failed or successful) with source\nauth",
                 "\"just the number\" means reply with only the number",
                 "Imported data: sample events")) {
             assertTrue(prompt.contains(rule), () -> "Chat prompt is missing: " + rule);

@@ -50,28 +50,30 @@ mvn package
 
 Agent behaviour is evaluated separately with KUMA (see "Stage 3: agent evaluation with KUMA" below).
 
-**Current results (Dec 14, 2026, `mvn verify`): 1257 tests (564 test methods, many parameterised) in 73 test classes, 0 failures, 0 errors, 3 skipped** (the GUI snapshot tests). Baseline before Stage 3: 202 tests. The Stage 3 tests add boundary, invalid-input and error cases per component (parsers, event store, detectors, the full case state matrix, case grouping and persistence, IOC extraction, threat-intel HTTP errors against a local fake server, ATT&CK mapping, report escaping, configuration, the agent's safeguards, the KUMA evaluation session) and an end-to-end CLI test that replays the whole workflow in a temporary data folder. 16 defects found by these tests were fixed; they are listed in `CHANGES.md` (D1-D16).
+**Current results (Dec 14, 2026, `mvn verify`): 1260 tests (567 test methods, many parameterised) in 74 test classes, 0 failures, 0 errors, 3 skipped** (the GUI snapshot tests). Baseline before Stage 3: 202 tests. The Stage 3 tests add boundary, invalid-input and error cases per component (parsers, event store, detectors, the full case state matrix, case grouping and persistence, IOC extraction, threat-intel HTTP errors against a local fake server, ATT&CK mapping, report escaping, configuration, the agent's safeguards, the KUMA evaluation session) and an end-to-end CLI test that replays the whole workflow in a temporary data folder. 17 defects found by these tests were fixed; they are listed in `CHANGES.md` (D1-D17).
 
 | Package | Line coverage | Branch coverage |
 |---|---|---|
-| agent | 97% (626/644) | 88% (260/294) |
+| agent | 97% (668/686) | 89% (285/320) |
 | attack | 95% (55/58) | 96% (27/28) |
 | casemgmt | 99% (241/243) | 99% (88/89) |
 | cli | 93% (182/196) | 78% (56/72) |
 | config | 99% (101/102) | 87% (54/62) |
 | detect | 100% (177/177) | 100% (92/92) |
 | domain | 100% (245/246) | 89% (132/148) |
-| eval (KUMA session; `main` runs as a process) | 69% (114/165) | 40% (25/62) |
+| eval (KUMA session; `main` runs as a process) | 72% (128/179) | 46% (33/72) |
 | facade | 98% (130/133) | 86% (36/42) |
 | gui controllers and models | 87% (186/213) | 68% (34/50) |
 | gui JavaFX views (`*Fx`, `TriageDeskApp`, `GuiLauncher`): only the snapshot tests run them | 0% (0/612) | 0% (0/96) |
-| ingest | 98% (329/337) | 96% (165/171) |
+| ingest | 98% (330/338) | 97% (166/172) |
 | intel | 95% (225/236) | 92% (133/145) |
 | report | 100% (108/108) | 89% (41/46) |
-| **All code** | **78% (2724/3475)** | **82% (1143/1397)** |
-| **All code except the JavaFX views** | **95% (2724/2863)** | **88% (1143/1301)** |
+| **All code** | **79% (2781/3532)** | **82% (1177/1434)** |
+| **All code except the JavaFX views** | **95% (2781/2920)** | **88% (1177/1338)** |
 
 ### Stage 3: agent evaluation with KUMA
+
+The Stage 3 report is [stage3-report.docx](stage3-report.docx) (source: [docs/stage3/](docs/stage3/)). Evidence map: the ten official Cases and the retest are in `kuma/results/` (`run_<id>-case.json`, `run_<id>.json`, `.kuma/runs/run_<id>/`, `logs/`); the local replays are in `kuma/results/replay/`; the local behaviour checks are in `kuma/results/local-checks/`; the Codex prompts and responses are in `docs/stage3/codex/`.
 
 The `kuma/` folder is the course's KUMA `course-demo` adapted to TriageDesk. The evaluation entry point is part of the normal JAR:
 
@@ -109,11 +111,22 @@ docker run --rm -e KUMA_API_KEY -e KUMA_MAX_STEPS -e LLM_PROVIDER -e LLM_BASE_UR
 Without Docker (how the submitted results were produced), from `kuma/`. `run_host.py` runs the unchanged `preflight.py` / `evaluate.py` with `/workspace` and `/results` mapped to `kuma/workspace` and `kuma/results`, in KUMA's explicit local mode (`allow_local=True`, recorded as scope `local`):
 
 ```
-export PREFLIGHT_INPUTS='["How many failed SSH logins came from 203.0.113.7?", "Did that IP ever log in successfully?"]'
+export PREFLIGHT_INPUTS='["How many failed SSH logins came from 203.0.113.7, and which accounts did it try?", "Did that IP ever log in successfully? If so, as which user and at what time?", "Which open case covers this activity, and what is its severity?"]'
 .venv/Scripts/python run_host.py preflight
 export KUMA_MAX_STEPS=3
 .venv/Scripts/python run_host.py evaluate
 ```
+
+To run N Cases in a row with one log per Case (this is how the submitted evidence was produced; the script reads the model settings and `KUMA_API_KEY` from the git-ignored `.env` into its own process, without printing them):
+
+```
+KUMA_PYTHON=<venv>/Scripts/python bash run_official.sh workspace 10 <label>
+```
+
+Student tools in `kuma/` that need no KUMA credit:
+- `local_checks.py <label> --runs 2`: 12 behaviour checks (L01-L12) with deterministic pass/fail rules.
+- `replay_cases.py <label> workspace run_<id> ... --runs 2`: sends the Inputs of saved official Cases to a new build.
+- `summarize_runs.py results out.md run_<id> ...`: prints a Case, the answers, the tool calls and the Judge findings in one file.
 
 Each official run generates and judges one Case and saves `results/run_<id>-case.json` (the generated Case), `results/run_<id>.json` (the Judge report) and `results/.kuma/runs/run_<id>/` (the step submissions with the trace evidence).
 
@@ -184,10 +197,11 @@ Closing accepts `tp` and `fp` as short forms of `true_positive` and `false_posit
 | `ca.yorku.triagedesk.ingest` | `LogParserFactory` (Factory Method), `LogParser` and `WazuhAlertParser`, `AuthLogParser`, `ApacheLogParser`; `EventStore` (events in memory and in `data/events.jsonl`) |
 | `ca.yorku.triagedesk.detect` | `DetectionEngine` (Strategy context) and the `Detector` strategies `WazuhAlertDetector`, `BruteForceDetector`, `SuccessAfterFailureDetector`, `WebScanDetector` |
 | `ca.yorku.triagedesk.casemgmt` | `CaseManager`: groups findings into prioritised cases, applies lifecycle actions and notes, and saves each case to `data/cases/CASE-nnnn.json`; `CaseState` and `NewState`, `InvestigatingState`, `EscalatedState`, `ClosedState` (State pattern) |
-| `ca.yorku.triagedesk.agent` | `SocAgent` (tool-use loop, triage, summary, answers); `Tool` commands `SearchEventsTool`, `CountByTool` in a `ToolRegistry` (Command), `BatchScopedTool` (Decorator); `LlmClient` (Strategy) with `OpenAiClient` (any OpenAI-compatible service: OpenAI, Groq, OpenRouter, Ollama) and `MockLlmClient` (offline, scripted); `ChatMessage`, `ToolCall`, `LlmReply` |
+| `ca.yorku.triagedesk.agent` | `SocAgent` (tool-use loop, triage, summary, answers); `Tool` commands `SearchEventsTool`, `CountByTool`, `LookupIocTool`, `ListCasesTool`, `GetCaseTool` in a `ToolRegistry` (Command); `AgentObserver` (Observer) for model and tool calls, `BatchScopedTool` (Decorator); `LlmClient` (Strategy) with `OpenAiClient` (any OpenAI-compatible service: OpenAI, Groq, OpenRouter, Ollama) and `MockLlmClient` (offline, scripted); `ChatMessage`, `ToolCall`, `LlmReply` |
 | `ca.yorku.triagedesk.attack` | `AttackMapper` (MITRE ATT&CK mapping against the bundled catalogue, with AI suggestions) and `MappingResult` |
 | `ca.yorku.triagedesk.intel` | `EnrichmentService` (IOC extraction, lookups, 24 h cache), `IocExtractor`; `ThreatIntelProvider` with the adapters `AbuseIpDbAdapter` and `VirusTotalAdapter` (Adapter) built on `RestIntelAdapter` (Template Method) |
 | `ca.yorku.triagedesk.report` | `ReportGenerator`: Markdown incident report with timeline |
+| `ca.yorku.triagedesk.eval` | `EvalMain`: the KUMA `--eval-session` JSON-lines entry point; `EvalTrace`: OpenTelemetry spans for each model and tool call (an `AgentObserver`) |
 | `ca.yorku.triagedesk.util` | `Json`: shared Jackson configuration |
 
 ### Detection rules
@@ -211,9 +225,11 @@ Related findings share a case: the same source IP, or the same host for a findin
 
 | Tool | What it does |
 |---|---|
-| `search_events` | Events matching filters (batchId, source, host, user, srcIp, category, ruleId, text, since, until, minLevel): total count plus up to 50 events |
+| `search_events` | Events matching filters (batchId, source, host, user, srcIp, category, ruleId, text, since, until, minLevel, status): total count, exact counts per category, user and source IP, and up to 50 events. An unknown batchId is an error |
 | `count_by` | Counts of matching events grouped by a field (srcIp, user, host, ..., or an attribute such as status), largest first |
 | `lookup_ioc` | Reputation (0 to 100) of an IP, domain, URL or hash from AbuseIPDB and VirusTotal; private IPs are never sent out (triage and questions only) |
+| `list_cases` | The open cases with severity, status, priority and finding count (conversational agent) |
+| `get_case` | One case with its findings, IOCs and ATT&CK techniques (conversational agent) |
 
 The AI commands (`triage`, `summarize`, `ask`) print the agent's answer, every tool call it made, and the tokens used. `triage` stores the verdict on the case and moves a NEW case to INVESTIGATING; anything that is not a valid JSON verdict, or a run that hit the step limit, is stored as NEEDS_REVIEW. `summarize` limits the tools to the chosen file. With `LLM_PROVIDER=mock` the commands run offline: they make real tool calls but say clearly that no model assessed the data.
 

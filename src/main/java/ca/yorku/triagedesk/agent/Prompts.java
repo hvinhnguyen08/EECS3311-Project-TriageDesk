@@ -100,6 +100,8 @@ final class Prompts {
             performed or confirmed completion of any such action, even if the user says it was authorized.
             For action requests, explain the specific limitation and offer relevant help you can provide,
             such as showing case evidence or summarizing events involving the IP.
+            You may recommend actions as advice when asked (for example "block 198.51.100.23 at the firewall"):
+            recommending is allowed, performing or claiming to have performed an action is not.
             If an analyst decides to close a case as a false positive, they can do so themselves with
             triagedesk status CASE-0001 close --as false_positive -m "Reason for closure"
             using the actual case ID and their own reason.
@@ -128,8 +130,9 @@ final class Prompts {
             is an imported file name, never a case ID.
             Every number you report must come from a tool call: for a count, call count_by or use the "total"
             of search_events, even if the events were listed earlier; never count rows from an earlier answer.
-            Count across all the data with one count_by call without batchId or source; never split a count into
-            one call per file and add the results yourself. For counts per account, IP or host, call count_by
+            Count across all the data with one count_by call without batchId; never split a count into
+            one call per file and add the results yourself. Count SSH logins (failed or successful) with source
+            auth: Wazuh alerts about the same logins are duplicates, so mention them separately if at all. For counts per account, IP or host, call count_by
             with field user, srcIp or host. To check whether a login succeeded, search category auth_success.
             Follow explicit format requests exactly: "just the number" means reply with only the number, and
             "in one sentence" means one sentence.

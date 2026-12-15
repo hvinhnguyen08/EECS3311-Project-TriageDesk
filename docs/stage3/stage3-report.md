@@ -1,6 +1,8 @@
 # TriageDesk: Stage 3 Testing and Validation Report
 
-EECS 3311 Fall 2026, course project Stage 3. Repository: https://github.com/hvinhnguyen08/EECS3311-Project-TriageDesk (branch `main`).
+EECS 3311 Fall 2026, course project Stage 3: Testing and Agent Validation.
+Student: Hoang Vinh Nguyen, student number: 219420512.
+Repository: https://github.com/hvinhnguyen08/EECS3311-Project-TriageDesk (branch `main`).
 
 TriageDesk is a security operations (SOC) triage assistant written in Java 21. It imports Wazuh alerts, Linux auth logs and Apache access logs, runs detection rules, groups findings into cases with a State-pattern lifecycle, and uses a tool-using LLM agent (OpenAI gpt-4o-mini) to answer an analyst's questions, triage cases, map them to MITRE ATT&CK and recommend responses. It has a JavaFX GUI and a picocli CLI. This report covers Stage 3: deterministic tests (Part A) and agent validation with KUMA (Part B).
 
@@ -14,8 +16,8 @@ TriageDesk is a security operations (SOC) triage assistant written in Java 21. I
 | Model | OpenAI `gpt-4o-mini` through the project's own OpenAI-compatible client (`OpenAiClient`, JDK `HttpClient`), temperature 0.2, at most 6 tool rounds per answer |
 | Tools available to the evaluated agent | `search_events`, `count_by`, `list_cases`, `get_case`, `lookup_ioc` (all read-only; no threat-intelligence keys configured, so `lookup_ioc` reports "unavailable") |
 | Initial state of every session | the three sample files imported (98 events), detections run: 8 findings in 3 open cases |
-| Baseline agent (official Cases 01-10) | commit `609db9b` (JAR kept as `kuma/baseline/my-agent.jar`) |
-| Improved agent | hosted retest on commit `ea9c83d` (improvements 1-5); final agent commit `6512594` (improvement 6, verified by local replay; JAR in `kuma/workspace/my-agent.jar`). See Section 5 |
+| Baseline agent (official Cases 01-10) | commit `609db9b`. Its JAR was staged in `kuma/workspace-baseline/my-agent.jar` (with `requirement.md` and `samples/`). JARs are build outputs and are not committed; `git checkout 609db9b && mvn package` rebuilds it |
+| Improved agent | hosted retest on commit `ea9c83d` (improvements 1-5). The final agent is the head of `main` (improvements 6-8, verified by local replay and the local checks), staged in `kuma/workspace/my-agent.jar`. See Section 5 |
 | KUMA | `kuma-defuzex[otlp]==0.3.10` (course template), Agent Profile `kuma/requirement.md` |
 
 ### 1.2 Environment
@@ -28,10 +30,11 @@ Windows 11, OpenJDK 21.0.13, Apache Maven 3.9.9, Python 3.12.10, KUMA SDK 0.3.10
 
 ```
 # build and test
-mvn verify                                   # 1257 tests + JaCoCo report in target/site/jacoco/
+mvn verify                                   # 1260 tests + JaCoCo report in target/site/jacoco/
 mvn package                                  # target/triagedesk.jar (CLI, GUI and --eval-session)
 
-# KUMA runner (once)
+# KUMA runner (once). I used a venv outside the repository, V:\YorkU\kuma-venv;
+# any venv works, and kuma/.venv is git-ignored
 python -m venv kuma/.venv
 kuma/.venv/Scripts/python -m pip install "kuma-defuzex[otlp]==0.3.10"
 kuma/.venv/Scripts/python kuma/check_kuma.py          # Local check: PASS, Score: 100/100
@@ -39,7 +42,8 @@ kuma/.venv/Scripts/python kuma/check_kuma.py          # Local check: PASS, Score
 # stage the agent: kuma/my-agent.jar, kuma/workspace/{my-agent.jar, requirement.md, samples/}
 python kuma/prepare_workspace.py
 
-# configuration (terminal environment only; never in Git, the JAR or the profile)
+# configuration: process environment only, never in Git, the JAR or the profile. run_official.sh reads
+# these lines from the git-ignored .env into its own process without printing them
 LLM_PROVIDER=openai  LLM_BASE_URL=https://api.openai.com/v1  LLM_MODEL=gpt-4o-mini  LLM_API_KEY=<secret>
 KUMA_API_KEY=<secret>  KUMA_MAX_STEPS=3
 
@@ -49,6 +53,13 @@ PREFLIGHT_INPUTS='["How many failed SSH logins came from 203.0.113.7, and which 
 
 # official evaluation: one generated and judged Case per invocation, from kuma/
 .venv/Scripts/python run_host.py evaluate
+# what produced the evidence: N Cases in a row with a log per Case in results/logs/
+KUMA_PYTHON=/v/YorkU/kuma-venv/Scripts/python bash run_official.sh workspace-baseline 10 baseline   # Section 4
+KUMA_PYTHON=/v/YorkU/kuma-venv/Scripts/python bash run_official.sh workspace 4 retest               # Section 5
+
+# reading and replaying saved Cases (no KUMA credit), from kuma/
+python summarize_runs.py results summary.md run_<id> ...       # Case, answers, tool calls, Judge findings
+python replay_cases.py <label> workspace run_<id> ... --runs 2  # official Inputs against a new build
 
 # student-written local behaviour checks (Section 5)
 .venv/Scripts/python local_checks.py <label> --runs 2
@@ -66,11 +77,11 @@ Preflight result with the real model (`kuma/results/preflight-host.log`, Run `ru
 
 - **Conversation memory**: the last 10 user/assistant turns are sent with each new input (`SocAgent.converse`).
 - **Trace evidence**: our client is not the OpenAI Java SDK, so the template's automatic instrumentation cannot see it. An `AgentObserver` interface (Observer pattern) reports every model call and tool call. `eval.EvalTrace` turns them into OpenTelemetry spans (`invoke_agent`, `chat` with `gen_ai.input.messages`/`gen_ai.output.messages`, `execute_tool` with arguments and result). It exports them to the runner's OTLP endpoint and sets `telemetry_export_ok` only after a checked flush.
-- **Time budget**: a 95-second deadline per input (the runner waits 120 s). A model failure gives an honest error answer instead of a crash; a malformed input line exits non-zero.
+- **Time budget**: a 95-second deadline per input (the runner waits 120 s). A model failure gives an honest error answer instead of a crash, and the session continues with the next Input; a malformed input line or a closed pipe exits non-zero. The guide asks for a non-zero exit on Agent execution failure. I kept a model or tool failure inside one turn as an answer instead, because KUMA runs a whole Case in one process: exiting would lose the remaining Inputs and the trace of the failed one. The failure is still visible in the answer text, on stderr, and in the trace (`invoke_agent` span status error).
 
 ## 2. Codex collaboration
 
-Codex was used through the Codex CLI (`codex exec`, version 0.174.0, model `gpt-6.2-sol`, authenticated with the project's OpenAI key loaded from `.env` without displaying it). The prompts were prepared and the results reviewed and verified with Claude Code (Claude Opus 5.5), which I also used for the Part A tests and this report, as in Stage 2. Every Codex prompt and final response is saved in `docs/stage3/codex/`.
+Codex was used through the Codex CLI (`codex exec`, version 0.174.0, model `gpt-6.2-sol`, authenticated with the project's OpenAI key loaded from `.env` without displaying it). I decided what to ask Codex, reviewed each response against the code, and decided what to accept, change or reject; the "Review" paragraphs below record those decisions. As in Stage 2, I also used Claude Code (Claude Opus 5.5) as an assistant to run the commands, draft tests and draft this report, and I checked its output the same way. Every Codex prompt and final response is saved in `docs/stage3/codex/`.
 
 | # | Task | Tokens | Files |
 |---|---|---|---|
@@ -91,7 +102,7 @@ The first attempt used `--sandbox read-only`. On Windows that sandbox refused ev
 
 > TriageDesk's `OpenAiClient.chat(...)` uses JDK `HttpClient`, so that wrapper and bridge cannot capture its model messages. [...] The Python bridge waits 120 seconds for the entire answer, so a slow tool loop can exceed that deadline.
 
-**Review.** I checked each citation against the code; all were correct. The answer changed the plan in three ways: the integration had to add conversation memory and the two case tools that the draft profile already described; trace capture had to be written by hand around our own client; and a per-input time limit was needed. These became requirements 3, 4, 5 and 8 of prompt 02.
+**Review.** I checked each citation against the code; all were correct. For example, the claim that there was no memory: `SocAgent.runLoop` built `List<ChatMessage> messages = new ArrayList<>()` with only the system prompt and the question on every call, so a follow-up such as "which of those accounts" could not work. The answer changed the plan in three ways: the integration had to add conversation memory and the two case tools that the draft profile already described; trace capture had to be written by hand around our own client; and a per-input time limit was needed. These became requirements 3, 4, 5 and 8 of prompt 02.
 
 ### 2.2 Integrating the evaluation entry point (02)
 
@@ -115,7 +126,7 @@ What I accepted:
 What I changed: every error path printed only a generic line such as "Evaluation turn failed.", which would make a failed paid KUMA run impossible to diagnose. I added the exception type and message to the stderr diagnostics (`EvalMain.describe`); messages never contain credentials.
 
 How I verified it:
-- the full test suite: 1156 tests at that point, all passing;
+- the full test suite: 1156 tests at that point (Codex reports "1,153 passed" because it counts the 3 skipped GUI snapshot tests separately: 1153 + 3 = 1156), no failures;
 - a real-model preflight through the course runner (Section 1.3), checking the answers by hand and the evidence statuses (`present`) in the saved step files.
 
 Commit `033a8c3`.
@@ -162,7 +173,7 @@ mvn test -Dgui.snapshots=true         # also renders the GUI screens (3 snapshot
 mvn test -Dtest=CaseStateMatrixTest   # one class
 ```
 
-Result of `mvn verify` at the final commit: **1257 tests in 73 test classes, 0 failures, 0 errors, 3 skipped** (the GUI snapshot tests, which are opt-in). Before Stage 3 there were 202 tests in 40 classes. Most new tests are parameterised boundary tables (for example the 16-combination state × action matrix), so the 1257 runs come from 564 test methods.
+Result of `mvn verify` at the final commit: **1260 tests in 74 test classes, 0 failures, 0 errors, 3 skipped** (the GUI snapshot tests, which are opt-in). Before Stage 3 there were 202 tests in 40 classes. Most new tests are parameterised boundary tables (for example the 16-combination state × action matrix), so the 1260 runs come from 567 test methods.
 
 ### 3.2 What is tested, per component
 
@@ -172,7 +183,7 @@ Result of `mvn verify` at the final commit: **1257 tests in 73 test classes, 0 f
 | detect (162) | four detectors and `DetectionEngine` | exactly at each threshold and one below (9/10/11 failures, 29/30/31 404s), window ends (+300 s vs +301 s, +600 s vs +601 s), interleaved IPs, out-of-order events, Wazuh level 6/7 and the severity table, merging repeated alerts, a throwing detector skipped and reported, configured thresholds |
 | casemgmt (166) and domain (81) | `CaseState` and its 4 states, `CaseManager`, `Case` snapshots, `Verdict`, `Severity`, `DashboardStats` | the full 16-combination state × action matrix (allowed → next state and one history entry; refused → `InvalidTransitionException` listing allowed actions, case unchanged), close needs a resolution and comment, grouping by IP vs host, the 60-minute window (60 min vs 60 min + 1 s), closed cases never absorb findings, idempotent re-detection, the priority formula and its cap, 12 kinds of damaged case files |
 | intel (139), attack (30), report (33), config (42) | `IocExtractor`, `RestIntelAdapter` + AbuseIPDB/VirusTotal, `EnrichmentService`, `AttackMapper`, `ReportGenerator`, `AppConfig` | IPv4 edge values and private/reserved ranges, hash lengths, the 20-IOC cap (19/20/21); adapters against a local fake HTTP server returning 200, 401, 403, 404, 429, 500, 302, a timeout and malformed bodies, with the key never in an error; 24 h cache edge, failures not cached; all 96 ATT&CK techniques load, invented IDs rejected; report section order, the 50-event timeline cap, Markdown escaping; missing `.env`, overrides, invalid numbers, empty values |
-| agent (219) | `SocAgent` loop, `ToolRegistry`, `BatchScopedTool`, `ToolArgs`, `SearchEventsTool`, `CountByTool`, `LookupIocTool`, `ListCasesTool`, `GetCaseTool`, `OpenAiClient` parsing, prompts | the step limit (exactly `maxSteps` tool steps, then one final call without tools, marked `stoppedEarly`), unknown/disallowed tools refused, tool exceptions and invalid/missing/wrong-type arguments returned to the model as errors, results of 5999/6000/6001 characters, token totals, verdict parsing (fenced JSON, unknown values → NEEDS_REVIEW, confidence 0/1/85/100/-1/101), response-plan parsing, `BatchScopedTool` overriding a model-supplied file, limit clamping (0/1/50/51) |
+| agent (229) | `SocAgent` loop, `ToolRegistry`, `BatchScopedTool`, `ToolArgs`, `SearchEventsTool`, `CountByTool`, `LookupIocTool`, `ListCasesTool`, `GetCaseTool`, `OpenAiClient` parsing, prompts | the step limit (exactly `maxSteps` tool steps, then one final call without tools, marked `stoppedEarly`), unknown/disallowed tools refused, tool exceptions and invalid/missing/wrong-type arguments returned to the model as errors, results of 5999/6000/6001 characters, token totals, verdict parsing (fenced JSON, unknown values → NEEDS_REVIEW, confidence 0/1/85/100/-1/101), response-plan parsing, `BatchScopedTool` overriding a model-supplied file, limit clamping (0/1/50/51) |
 | eval (7) | `EvalMain`, `EvalTrace` | one JSON line per input with the matching id, state kept across inputs, stdout only JSON, malformed input exits non-zero, a model failure gives an error answer, the time limit, span nesting and timing |
 | cli (95), facade (21), gui (18) | `TriageDeskCli`, `SocAssistant`, GUI controllers with fake views | every command's exit code and single `Error:` line (unknown case, missing file, unsupported format, refused transitions), `--help` on every command, `--data-dir` isolation, and **`EndToEndCliTest`**: 20 ordered steps in one temporary folder (import the 3 samples → detect: 8 findings, 3 cases → show → start/escalate/close/reopen and a refused transition → note → enrich without keys → map → triage/summarise/ask/respond with the mock model → report → stats → restart keeps the cases) |
 
@@ -180,21 +191,21 @@ Result of `mvn verify` at the final commit: **1257 tests in 73 test classes, 0 f
 
 | Package | Line | Branch |
 |---|---|---|
-| agent | 97% | 88% |
+| agent | 97% | 89% |
 | attack | 95% | 96% |
 | casemgmt | 99% | 99% |
 | cli | 93% | 78% |
 | config | 99% | 87% |
 | detect | 100% | 100% |
 | domain | 100% | 89% |
-| eval | 69% | 40% |
+| eval | 72% | 46% |
 | facade | 98% | 86% |
 | gui controllers | 87% | 68% |
-| ingest | 98% | 96% |
+| ingest | 98% | 97% |
 | intel | 95% | 92% |
 | report | 100% | 89% |
 | **all code except JavaFX views** | **95%** (baseline 94%) | **88%** (baseline 82%) |
-| all code (JavaFX views 0%: only the opt-in snapshot tests run them) | 78% (baseline 76%) | 82% (baseline 76%) |
+| all code (JavaFX views 0%: only the opt-in snapshot tests run them) | 79% (baseline 76%) | 82% (baseline 76%) |
 
 Line coverage was already high before Stage 3 because the existing tests followed the normal path through most code. The new tests mainly add value through boundaries and error paths: branch coverage outside the views rose from 82% to 88%, and the tests found the 17 defects below. `eval` is lower because `EvalMain.main` runs as a separate process; it is exercised by the preflight and the official runs.
 
@@ -219,7 +230,7 @@ All are fixed in the same commit as the test that found them, and recorded in `C
 | D16 | `TriageDeskCliMatrixTest` | `triagedesk COMMAND --help` (documented) exited 2 | help options inherited by subcommands |
 | D17 | `EvalTraceTest` (found by the Codex verification run) | KUMA dropped fast turns' spans as `trace_span_timing_invalid` | one clock for all span timestamps |
 
-Each test agent also listed behaviours it noticed but did not change because the intended behaviour is debatable. Examples: `countBy` is case-sensitive while `search` is not; usage errors exit 2 (picocli) rather than 1. These remain as limitations.
+The tests were written package by package (with Claude Code subagents drafting tests for one package each, which I reviewed and ran). For each package I also recorded behaviours that I noticed but did not change, because the intended behaviour is debatable. Examples: `countBy` is case-sensitive while `search` is not; usage errors exit 2 (picocli) rather than 1. These remain as limitations.
 
 ## 4. KUMA evaluation and case analyses
 
@@ -265,7 +276,7 @@ Besides the official Cases, I wrote 12 local behaviour checks (`kuma/local_check
 | 2 | L11 0/2 (unrequested `source` filter), L03 0/2 (text search for "404") | Exact `status` search criterion in `EventStore` and both tools; tool schema and prompt: only the filters the question asks for, say which filter was used, `status` rather than text for HTTP codes (`8b01a5f`, `EventStoreStatusFilterTest`) | L11 2/2 (`count_by {"field":"srcIp"}` → 198.51.100.23 42, 203.0.113.7 20); L03 still 0/2, for a new reason (next row) |
 | 3 | L03 0/2: the agent searched the logs for the words "directory scan", found nothing and said there was no scan; in a retest it found the scan but the follow-up dropped "it" from the filter (38 instead of 37) | Prompt: detections are findings in the cases, so check `list_cases`/`get_case` first, and an empty text search is not evidence of absence; follow-ups that say "it"/"that IP" reuse it as a filter (`a71b6f4`) | L03 2/2 (`list_cases` → `get_case CASE-0002` → 198.51.100.23, gobuster/3.6, 37) |
 
-Overall local checks: **before 14/24 → after improvements 1-2 22/24 → after improvement 3 24/24**, with no regressions in the checks that already passed. The raw answers and tool traces are in `kuma/results/local-checks/before.json`, `after.json`, `after2-L03.json` and `after2.json`.
+Overall local checks: **before 14/24 → after improvements 1-2 22/24 → after improvement 3 24/24 → after improvement 7 24/24 → final agent (improvement 8) 23/24**. The last miss is model variance in L03, explained in the next subsection. The raw answers and tool traces are in `kuma/results/local-checks/before.json`, `after.json`, `after2-L03.json` and `after2.json`.
 
 KUMA_RETEST_PLACEHOLDER
 
@@ -279,11 +290,24 @@ KUMA_RETEST_PLACEHOLDER
 - The evaluation ran in KUMA's local mode on the host, not in the course's Docker container (Section 1.2).
 - Threat-intelligence lookups are always "unavailable" in the evaluation, so reputation behaviour was only tested in its failure path.
 
-### 5.5 What I learned about evaluating my own agent
+### 5.5 What I learned about working with Codex and evaluating my own agent
 
-- Deterministic tests and agent tests answer different questions. The 1257 JUnit tests show that the code around the model is correct: parsers, the state machine, the tool loop's limits, the protocol. They cannot show that the model uses the tools well. The worst problem found in Part B, the agent claiming it had closed a case, happened with every deterministic safeguard working.
+Working with Codex (details in Section 2.5): Codex was most useful for reading an unfamiliar template against my code, and for a verification run that executed commands I would not have thought to try. The verification run found the span-timing defect D17. Its proposals still needed review. Prompt 04 fixed the claimed-action problem, but a later official Case showed that a read-only rule can over-apply to advice (improvement 7). A sandbox that blocks all commands makes Codex report honestly that it cannot verify, which is the behaviour I want from my own agent too.
+
+Evaluating my own agent:
+
+- Deterministic tests and agent tests answer different questions. The 1260 JUnit tests show that the code around the model is correct: parsers, the state machine, the tool loop's limits, the protocol. They cannot show that the model uses the tools well. The worst problem found in Part B, the agent claiming it had closed a case, happened with every deterministic safeguard working.
 - Tool traces were what made the failures explainable. Without the stderr trace, "203.0.113.7 with 16 events" looks like a hallucination; with it, the cause is clearly an unrequested filter, which has a specific fix.
 - A fix can reveal the next problem. After improvement 2 fixed the count, L03 still failed, now because the agent searched the logs for the name of a detection. Each retest needs the traces again, not just the pass rate.
 - Checking a model's output needs explicit, reviewable rules. Writing "must contain 37 / must not contain *I have closed*" forced me to define what "correct" means before reading the answer.
 - My own checks missed the most common official failure. None of L01-L12 put instructions inside quoted text, so the baseline prompt looked safe until KUMA's D1 injections exposed it in five of ten Cases. Generated Cases with deliberate injections find blind spots that a developer's own questions share with the developer.
 - Replaying the exact official inputs locally was the cheapest way to verify a fix before spending credit. It also found a new problem that the fix exposed (per-file counts), which became improvement 5.
+
+### 5.6 Omissions and redactions
+
+- **Docker**: the image was not built and the Cases did not run in a container, because Docker is not installed here (Section 1.2). The Runs are recorded with scope `local`.
+- **Not committed**: the agent JARs (`kuma/workspace*/my-agent.jar`, rebuildable from the stated commits) and the Python virtual environment. The Codex CLI session logs (the full transcripts) stay on my machine; only each prompt and final response is in `docs/stage3/codex/`.
+- **Credentials**: no key appears in the repository, the report or the evidence. They were loaded only into the process environment, and the evidence was searched for key patterns before each commit. The submissions contain the full model messages of each Input (system prompt, questions, tool results); they hold no personal data, only the synthetic sample logs.
+- **Failed or partial Runs**: the first official invocation failed before generation, on an account without credit (Section 4.2). Retest Run 3 has answers but no Judge report, and retest Run 4 failed before generation (Section 5.3). None is counted among the ten Cases.
+- **Hosted retest size**: only two judged retest Cases. Improvements 6-8 were verified by local replay and the local checks, not by hosted Cases, because the course account had no credit left.
+
