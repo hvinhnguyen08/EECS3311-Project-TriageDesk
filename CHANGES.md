@@ -49,7 +49,7 @@ Original design -> Implemented change -> Reason -> Impact.
 | C37 | The read-only rules made the agent refuse to recommend actions; login counts mixed sources | Chat prompt: recommending an action as advice is allowed, performing or claiming one is not; count SSH logins with source auth | Replay of official Case 04 on improvement 4 ("I cannot recommend specific actions …") and of Case 09 on improvement 5 (16 instead of 13) (Stage 3 improvement 7) | `Prompts.CHAT`; `SocAgentLoopTest` |
 | C38 | Wazuh alerts about SSH logins share the `auth_failure`/`auth_success` categories with the auth.log lines they alert on, so login counts without a source counted some logins twice | For those categories with no `source` or `batchId`, `search_events` and `count_by` count auth.log only and return a `scope` note giving how many Wazuh alerts were left out (`EventToolSupport.countLoginsOnce`) | Replay of hosted retest R2 on improvement 7: 16 failed logins for 203.0.113.7 instead of 13, despite the prompt rule (Stage 3 improvement 8) | `SearchEventsTool`, `CountByTool`; `LoginCountScopeTest` |
 
-### Defects found by the Stage 3 tests
+### Defects found in Stage 3
 
 | # | Test | Symptom | Cause | Fix |
 |---|---|---|---|---|

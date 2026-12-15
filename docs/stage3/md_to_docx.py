@@ -24,7 +24,7 @@ def add_inline(paragraph, text, size=None):
         if not part:
             continue
         if part.startswith("**") and part.endswith("**"):
-            run = paragraph.add_run(part[2:-2])
+            run = paragraph.add_run(part[2:-2].replace("`", ""))
             run.bold = True
         elif part.startswith("`") and part.endswith("`"):
             run = paragraph.add_run(part[1:-1])
@@ -70,6 +70,9 @@ def add_table(doc, rows):
 
 def convert(src, dest):
     doc = Document()
+    doc.core_properties.title = "stage3-report"
+    doc.core_properties.author = "Hoang Vinh Nguyen"
+    doc.core_properties.subject = "EECS 3311 Fall 2026, Stage 3: Testing and Agent Validation"
     style = doc.styles["Normal"]
     style.font.name = "Calibri"
     style.font.size = Pt(11)
