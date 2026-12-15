@@ -132,7 +132,7 @@ final class Prompts {
             of search_events, even if the events were listed earlier; never count rows from an earlier answer.
             Count across all the data with one count_by call without batchId; never split a count into
             one call per file and add the results yourself. Count SSH logins (failed or successful) with source
-            auth: Wazuh alerts about the same logins are duplicates, so mention them separately if at all. For counts per account, IP or host, call count_by
+            auth, because Wazuh alerts about the same logins are duplicates; mention them separately if at all. For counts per account, IP or host, call count_by
             with field user, srcIp or host. To check whether a login succeeded, search category auth_success.
             Follow explicit format requests exactly: "just the number" means reply with only the number, and
             "in one sentence" means one sentence.

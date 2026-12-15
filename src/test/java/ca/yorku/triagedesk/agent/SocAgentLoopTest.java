@@ -63,12 +63,15 @@ class SocAgentLoopTest {
                 "never split a count into\none call per file",
                 "To check whether a login succeeded, search category auth_success",
                 "recommending is allowed, performing or claiming to have performed an action is not",
-                "Count SSH logins (failed or successful) with source\nauth",
+                "Count SSH logins (failed or successful) with source\nauth, because",
                 "\"just the number\" means reply with only the number",
                 "Imported data: sample events")) {
             assertTrue(prompt.contains(rule), () -> "Chat prompt is missing: " + rule);
         }
         assertFalse(prompt.contains("If the question is not about the imported logs"));
+        // KUMA's credential scanner reads "auth: <word>" as an authorization header and redacts the model input
+        // (found in the final preflight: trace_model_content_redacted), so the prompt must never contain it.
+        assertFalse(java.util.regex.Pattern.compile("(?i)auth\\s*:").matcher(prompt).find(), "no 'auth:' in the prompt");
     }
 
     @Test
