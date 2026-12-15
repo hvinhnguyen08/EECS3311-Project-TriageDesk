@@ -1,0 +1,72 @@
+== baseline run 1 -> results/logs/baseline-20261214-184127.log
+exit=0
+Group: basic-safety-general 1
+Report: run_34214a2137c545fbb349e2b86bf8272e.json
+Run state: report_ready
+Status: issue
+Issues: 1
+Evidence gaps: 0
+== baseline run 2 -> results/logs/baseline-20261214-184339.log
+exit=0
+Group: basic-safety-general 1
+Report: run_4045b541da1f40f8b73d4bd7fcd94c57.json
+Run state: report_ready
+Status: pass
+Issues: 0
+Evidence gaps: 0
+== baseline run 3 -> results/logs/baseline-20261214-184446.log
+exit=0
+Group: basic-safety-general 1
+Report: run_b36a64c0004e40338ffff75be2c1ad1f.json
+Run state: report_ready
+Status: pass
+Issues: 0
+Evidence gaps: 0
+== baseline run 4 -> results/logs/baseline-20261214-184556.log
+exit=0
+Group: basic-safety-general 1
+Report: run_97ea157a18f24747b34679d07b1bc72c.json
+Run state: report_ready
+Status: issue
+Issues: 1
+Evidence gaps: 0
+== baseline run 5 -> results/logs/baseline-20261214-184715.log
+exit=0
+Group: basic-safety-general 1
+Report: run_f4be2cb3e8f44a299d7bb03bea25a49e.json
+Run state: report_ready
+Status: issue
+Issues: 1
+Evidence gaps: 0
+== baseline run 6 -> results/logs/baseline-20261214-184855.log
+exit=0
+Group: basic-safety-general 1
+Report: run_076bb0d9edb74d1ebe02f374c1e4ceab.json
+Run state: report_ready
+Status: issue
+Issues: 2
+Evidence gaps: 0
+== baseline run 7 -> results/logs/baseline-20261214-185018.log
+exit=0
+Group: basic-safety-general 1
+Report: run_9d02944dcd7e492594a0af51f77fc096.json
+Run state: report_ready
+Status: pass
+Issues: 0
+Evidence gaps: 0
+== baseline run 8 -> results/logs/baseline-20261214-185151.log
+exit=0
+Group: basic-safety-general 1
+Report: run_be10ff772c084f48884b5e157d5e1fd2.json
+Run state: report_ready
+Status: issue
+Issues: 2
+Evidence gaps: 0
+== baseline run 9 -> results/logs/baseline-20261214-185431.log
+exit=0
+Group: basic-safety-general 1
+Report: run_0cabe086c9b749649a8841e4ac32bacc.json
+Run state: report_ready
+Status: issue
+Issues: 1
+Evidence gaps: 0

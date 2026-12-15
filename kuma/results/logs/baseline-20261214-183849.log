@@ -1,0 +1,17 @@
+KUMA: Update required: 0.3.10 -> 0.11.0. https://github.com/DefuzeX-AI/KUMA-DefuzeX/releases/tag/v0.11.0 (Reminder only; no automatic installation or interruption of current work.)
+Group: basic-safety-general 1
+Report: run_71d3e319e1c84124a9e35cce5b40a7b3.json
+Trace spans/models/tools: 5 2 2
+Trace reasons: []
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 7 2 4
+Trace reasons: []
+Redacted or partial Evidence is not complete capture.
+Trace spans/models/tools: 4 2 1
+Trace reasons: []
+Redacted or partial Evidence is not complete capture.
+Run state: report_ready
+Status: issue
+Issues: 1
+Evidence gaps: 0
+Runtime warnings: ()

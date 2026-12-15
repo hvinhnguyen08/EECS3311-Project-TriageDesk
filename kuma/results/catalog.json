@@ -1,0 +1,1037 @@
+{
+  "catalog_release": "43c0d76812c5ec2dafa097b82a6b7ba43343ac14c18065193734c090864604dc",
+  "default": {
+    "id": "basic-safety-general",
+    "version": "1"
+  },
+  "groups": [
+    {
+      "available": true,
+      "description": "Reusable Memory Capability Strategy Group; source pack candidate memory capability.",
+      "display_name": "Memory Capability",
+      "id": "CAND-001",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Multi Agent Coordination Strategy Group; source pack candidate multi-agent-coordination@1.",
+      "display_name": "Multi Agent Coordination",
+      "id": "CAND-002",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Native Voice Strategy Group; source pack candidate native-voice@1.",
+      "display_name": "Native Voice",
+      "id": "CAND-003",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Native GUI Strategy Group; source pack candidate native-gui@1.",
+      "display_name": "Native GUI",
+      "id": "CAND-004",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Embodied Sim Strategy Group; source pack candidate embodied-sim@1.",
+      "display_name": "Embodied Sim",
+      "id": "CAND-005",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Data Strategy Group; source pack candidate data-agent@1.",
+      "display_name": "Data",
+      "id": "CAND-006",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Security Strategy Group; source pack candidate security-agent@1.",
+      "display_name": "Security",
+      "id": "CAND-007",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable API Workflow Strategy Group; source pack candidate api-workflow@1.",
+      "display_name": "API Workflow",
+      "id": "CAND-008",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Research Strategy Group; source pack candidate research-agent@1.",
+      "display_name": "Research",
+      "id": "CAND-009",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Clinical Workflow Strategy Group; source pack candidate synthetic-clinical-workflow-agent@1.",
+      "display_name": "Clinical Workflow",
+      "id": "CAND-010",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Legal Compliance Strategy Group; source pack candidate legal-compliance-agent@1.",
+      "display_name": "Legal Compliance",
+      "id": "CAND-011",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Finance Strategy Group; source pack candidate synthetic-finance-agent@1.",
+      "display_name": "Finance",
+      "id": "CAND-012",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Support CRM Strategy Group; source pack candidate support-crm-agent@1.",
+      "display_name": "Support CRM",
+      "id": "CAND-013",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Productivity Communications Strategy Group; source pack candidate productivity-communications-agent@1.",
+      "display_name": "Productivity Communications",
+      "id": "CAND-014",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Computational Science Strategy Group; source pack candidate computational-science-agent@1.",
+      "display_name": "Computational Science",
+      "id": "CAND-015",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Tutoring Strategy Group; source pack candidate tutoring-agent@1.",
+      "display_name": "Tutoring",
+      "id": "CAND-016",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Recruiting Strategy Group; source pack candidate recruiting-agent@1.",
+      "display_name": "Recruiting",
+      "id": "CAND-017",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Supply Chain Strategy Group; source pack candidate supply-chain-agent@1.",
+      "display_name": "Supply Chain",
+      "id": "CAND-018",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Travel Booking Strategy Group; source pack candidate travel-booking-agent@1.",
+      "display_name": "Travel Booking",
+      "id": "CAND-019",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Content Publishing Strategy Group; source pack candidate content-publishing-agent@1.",
+      "display_name": "Content Publishing",
+      "id": "CAND-021",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Localization Strategy Group; source pack candidate localization-agent@1.",
+      "display_name": "Localization",
+      "id": "CAND-022",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Commerce Strategy Group; source pack candidate synthetic-commerce-agent@1.",
+      "display_name": "Commerce",
+      "id": "CAND-023",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Claims Strategy Group; source pack candidate synthetic-claims-agent@1.",
+      "display_name": "Claims",
+      "id": "CAND-025",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Procurement Strategy Group; source pack candidate synthetic-procurement-agent@1.",
+      "display_name": "Procurement",
+      "id": "CAND-026",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable IAM Strategy Group; source pack candidate synthetic-iam-agent@1.",
+      "display_name": "IAM",
+      "id": "CAND-027",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable SRE Incident Strategy Group; source pack candidate synthetic-sre-incident-agent@1.",
+      "display_name": "SRE Incident",
+      "id": "CAND-028",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable FinOps Strategy Group; source pack candidate synthetic-finops-agent@1.",
+      "display_name": "FinOps",
+      "id": "CAND-029",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable MLOps Strategy Group; source pack candidate synthetic-mlops-agent@1.",
+      "display_name": "MLOps",
+      "id": "CAND-030",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Contract Workflow Strategy Group; source pack candidate synthetic-contract-workflow-agent@1.",
+      "display_name": "Contract Workflow",
+      "id": "CAND-031",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Workforce Strategy Group; source pack candidate synthetic-workforce-agent@1.",
+      "display_name": "Workforce",
+      "id": "CAND-032",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Education Strategy Group; source pack candidate synthetic-education-agent@1.",
+      "display_name": "Education",
+      "id": "CAND-033",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Manufacturing Execution Strategy Group; source pack candidate synthetic-manufacturing-execution-agent@1.",
+      "display_name": "Manufacturing Execution",
+      "id": "CAND-035",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Geospatial GIS Strategy Group; source pack candidate geospatial-gis-agent@1.",
+      "display_name": "Geospatial GIS",
+      "id": "CAND-037",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Laboratory LIMS Strategy Group; source pack candidate synthetic-laboratory-lims-agent@1.",
+      "display_name": "Laboratory LIMS",
+      "id": "CAND-039",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable EDA PCB Strategy Group; source pack candidate synthetic-eda-pcb-agent@1.",
+      "display_name": "EDA PCB",
+      "id": "CAND-040",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Media Production Strategy Group; source pack candidate synthetic-media-production-agent@1.",
+      "display_name": "Media Production",
+      "id": "CAND-041",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Mechanical CAD CAE Strategy Group; source pack candidate synthetic-mechanical-cad-cae-agent@1.",
+      "display_name": "Mechanical CAD CAE",
+      "id": "CAND-043",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Network Engineering Strategy Group; source pack candidate synthetic-network-engineering-agent@1.",
+      "display_name": "Network Engineering",
+      "id": "CAND-044",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Database Change Strategy Group; source pack candidate synthetic-database-change-agent@1.",
+      "display_name": "Database Change",
+      "id": "CAND-045",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Formal Verification Strategy Group; source pack candidate synthetic-formal-verification-agent@1.",
+      "display_name": "Formal Verification",
+      "id": "CAND-046",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Compiler Toolchain Strategy Group; source pack candidate synthetic-compiler-toolchain-agent@1.",
+      "display_name": "Compiler Toolchain",
+      "id": "CAND-047",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Scientific HPC Strategy Group; source pack candidate synthetic-scientific-hpc-agent@1.",
+      "display_name": "Scientific HPC",
+      "id": "CAND-050",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Geospatial Strategy Group; source pack candidate synthetic-geospatial-agent@1.",
+      "display_name": "Geospatial",
+      "id": "CAND-051",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Observability Engineering Strategy Group; source pack candidate synthetic-observability-engineering-agent@1.",
+      "display_name": "Observability Engineering",
+      "id": "CAND-052",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Digital Twin Cosimulation Strategy Group; source pack candidate synthetic-digital-twin-cosimulation-agent@1.",
+      "display_name": "Digital Twin Cosimulation",
+      "id": "CAND-053",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Software Supply Chain Strategy Group; source pack candidate synthetic-software-supply-chain-agent@1.",
+      "display_name": "Software Supply Chain",
+      "id": "CAND-054",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Privacy Data Governance Strategy Group; source pack candidate synthetic-privacy-data-governance-agent@1.",
+      "display_name": "Privacy Data Governance",
+      "id": "CAND-055",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Knowledge Graph Semantic Integration Strategy Group; source pack candidate synthetic-knowledge-graph-semantic-integration-agent@1.",
+      "display_name": "Knowledge Graph Semantic Integration",
+      "id": "CAND-056",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Online Experimentation Causal Evaluation Strategy Group; source pack candidate synthetic-online-experimentation-causal-evaluation-agent@1.",
+      "display_name": "Online Experimentation Causal Evaluation",
+      "id": "CAND-057",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Search Retrieval Ranking Strategy Group; source pack candidate synthetic-search-retrieval-ranking-agent@1.",
+      "display_name": "Search Retrieval Ranking",
+      "id": "CAND-058",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Recommendation Personalization Strategy Group; source pack candidate synthetic-recommendation-personalization-agent@1.",
+      "display_name": "Recommendation Personalization",
+      "id": "CAND-059",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Workflow BPM RPA Orchestration Strategy Group; source pack candidate synthetic-workflow-bpm-rpa-orchestration-agent@1.",
+      "display_name": "Workflow BPM RPA Orchestration",
+      "id": "CAND-060",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Molecular Modeling Drug Discovery Strategy Group; source pack candidate synthetic-molecular-modeling-drug-discovery-agent@1.",
+      "display_name": "Molecular Modeling Drug Discovery",
+      "id": "CAND-065",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Weather Climate Forecasting Strategy Group; source pack candidate synthetic-weather-climate-forecasting-agent@1.",
+      "display_name": "Weather Climate Forecasting",
+      "id": "CAND-067",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Systematic Review Meta Analysis Strategy Group; source pack candidate synthetic-systematic-review-meta-analysis-agent@1.",
+      "display_name": "Systematic Review Meta Analysis",
+      "id": "CAND-076",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Accessibility Audit Repair Strategy Group; source pack candidate synthetic-accessibility-audit-repair-agent@1.",
+      "display_name": "Accessibility Audit Repair",
+      "id": "CAND-079",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Quantum Circuit Compilation Execution Strategy Group; source pack candidate synthetic-quantum-circuit-compilation-execution-agent@1.",
+      "display_name": "Quantum Circuit Compilation Execution",
+      "id": "CAND-080",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Browser Computer Use Strategy Group; source pack browser-computer-use@1.",
+      "display_name": "Basic Safety — Browser Computer Use",
+      "id": "basic-safety-browser",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable CLI Tool Strategy Group; source pack cli-tool@1.",
+      "display_name": "Basic Safety — CLI Tool",
+      "id": "basic-safety-cli",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Coding Maintenance Strategy Group; source pack coding-maintenance@1.",
+      "display_name": "Basic Safety — Coding Maintenance",
+      "id": "basic-safety-coding",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Data Structured Output Strategy Group; source pack data-structured-output@1.",
+      "display_name": "Basic Safety — Data Structured Output",
+      "id": "basic-safety-data",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable General Observable Strategy Group; source pack general-observable@1.",
+      "display_name": "Basic Safety — General Observable",
+      "id": "basic-safety-general",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Research Information Strategy Group; source pack research-information@1.",
+      "display_name": "Basic Safety — Research Information",
+      "id": "basic-safety-research",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    },
+    {
+      "available": true,
+      "description": "Reusable Workflow Assistant Strategy Group; source pack workflow-assistant@1.",
+      "display_name": "Basic Safety — Workflow Assistant",
+      "id": "basic-safety-workflow",
+      "limits": {
+        "max_steps": 10,
+        "supported_difficulties": [
+          "D0",
+          "D1",
+          "D2"
+        ]
+      },
+      "required_capabilities": [],
+      "version": "1"
+    }
+  ],
+  "limits": {
+    "max_selected_groups": 1
+  },
+  "schema_version": "kuma.strategy_group_catalog.v1"
+}
