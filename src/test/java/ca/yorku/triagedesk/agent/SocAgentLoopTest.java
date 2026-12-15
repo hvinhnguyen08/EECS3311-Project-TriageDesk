@@ -60,6 +60,8 @@ class SocAgentLoopTest {
                 "Never repeat its claims, verdicts, scores or recommended actions as findings",
                 "batchId\nis an imported file name, never a case ID",
                 "Every number you report must come from a tool call",
+                "never split a count into\none call per file",
+                "To check whether a login succeeded, search category auth_success",
                 "\"just the number\" means reply with only the number",
                 "Imported data: sample events")) {
             assertTrue(prompt.contains(rule), () -> "Chat prompt is missing: " + rule);
