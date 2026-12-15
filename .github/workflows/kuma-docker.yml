@@ -1,0 +1,87 @@
+# Stage 3: proves the course's Docker route for the KUMA evaluation.
+# The student's own machine has no Docker, so the official Cases ran on the host in KUMA's local mode
+# (see the Stage 3 report, Section 1.2). This job runs on a GitHub-hosted runner, which has Docker. It:
+#   1. runs the full test suite (mvn verify),
+#   2. builds the course image from kuma/Dockerfile with the TriageDesk JAR,
+#   3. runs the course preflight.py inside that image with the offline mock model (no API keys, no KUMA credit),
+# and pushes the logs to the branch ci-evidence so they can be copied into the submission.
+name: KUMA Docker preflight
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/kuma-docker.yml', 'kuma/Dockerfile']
+
+permissions:
+  contents: write
+
+jobs:
+  docker-preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test suite (mvn verify)
+        shell: bash
+        run: |
+          set -o pipefail
+          mvn -B verify 2>&1 | tee mvn-verify-ci.log
+
+      - name: Stage the agent for the image
+        if: always()
+        run: |
+          mvn -B -q -DskipTests package
+          python kuma/prepare_workspace.py
+
+      - name: Build the course image
+        if: always()
+        working-directory: kuma
+        shell: bash
+        run: |
+          set -o pipefail
+          { echo "\$ docker version"; docker version --format 'client {{.Client.Version}} server {{.Server.Version}}';
+            echo "\$ docker build -t java-agent-eval:course ."; docker build --progress=plain -t java-agent-eval:course .;
+            echo "\$ docker image inspect java-agent-eval:course"; docker image inspect java-agent-eval:course --format 'id {{.Id}} created {{.Created}} size {{.Size}}'; } 2>&1 | tee ../docker-build.log
+
+      - name: Preflight inside the image (offline mock model)
+        if: always()
+        working-directory: kuma
+        shell: bash
+        env:
+          LLM_PROVIDER: mock
+          PREFLIGHT_INPUTS: '["How many failed SSH logins came from 203.0.113.7, and which accounts did it try?", "Did that IP ever log in successfully? If so, as which user and at what time?", "Which open case covers this activity, and what is its severity?"]'
+        run: |
+          set -o pipefail
+          mkdir -p results
+          { echo "commit ${GITHUB_SHA}"; echo "PREFLIGHT_INPUTS=${PREFLIGHT_INPUTS}"; echo "LLM_PROVIDER=${LLM_PROVIDER}";
+            echo "\$ docker run --rm -e PREFLIGHT_INPUTS -e LLM_PROVIDER --mount type=bind,source=\$PWD/results,target=/results java-agent-eval:course python preflight.py";
+            docker run --rm -e PREFLIGHT_INPUTS -e LLM_PROVIDER --mount "type=bind,source=$PWD/results,target=/results" java-agent-eval:course python preflight.py; } 2>&1 | tee ../docker-preflight.log
+
+      - name: Push the evidence to branch ci-evidence
+        if: always()
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/ev
+          cp mvn-verify-ci.log docker-build.log docker-preflight.log /tmp/ev/ 2>/dev/null || true
+          if [ -d kuma/results ]; then sudo cp -r kuma/results /tmp/ev/docker-results; sudo chown -R "$(id -u):$(id -g)" /tmp/ev; fi
+          printf 'Run %s, commit %s, %s\n' "${GITHUB_RUN_ID}" "${GITHUB_SHA}" "$(date -u +%FT%TZ)" > /tmp/ev/RUN.txt
+          cd /tmp/ev
+          git init -q -b ci-evidence
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Docker preflight evidence for ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-evidence
