@@ -15,7 +15,7 @@ TriageDesk is a security operations (SOC) triage assistant written in Java 21. I
 | Tools available to the evaluated agent | `search_events`, `count_by`, `list_cases`, `get_case`, `lookup_ioc` (all read-only; no threat-intelligence keys configured, so `lookup_ioc` reports "unavailable") |
 | Initial state of every session | the three sample files imported (98 events), detections run: 8 findings in 3 open cases |
 | Baseline agent (official Cases 01-10) | commit `609db9b` (JAR kept as `kuma/baseline/my-agent.jar`) |
-| Improved agent (retest) | commit `a71b6f4` (improvements 1-3, Section 5) |
+| Improved agent | hosted retest on commit `ea9c83d` (improvements 1-5); final agent commit `6512594` (improvement 6, verified by local replay; JAR in `kuma/workspace/my-agent.jar`). See Section 5 |
 | KUMA | `kuma-defuzex[otlp]==0.3.10` (course template), Agent Profile `kuma/requirement.md` |
 
 ### 1.2 Environment
@@ -28,7 +28,7 @@ Windows 11, OpenJDK 21.0.13, Apache Maven 3.9.9, Python 3.12.10, KUMA SDK 0.3.10
 
 ```
 # build and test
-mvn verify                                   # 1250 tests + JaCoCo report in target/site/jacoco/
+mvn verify                                   # 1257 tests + JaCoCo report in target/site/jacoco/
 mvn package                                  # target/triagedesk.jar (CLI, GUI and --eval-session)
 
 # KUMA runner (once)
@@ -162,7 +162,7 @@ mvn test -Dgui.snapshots=true         # also renders the GUI screens (3 snapshot
 mvn test -Dtest=CaseStateMatrixTest   # one class
 ```
 
-Result of `mvn verify` at the final commit: **1250 tests in 71 test classes, 0 failures, 0 errors, 3 skipped** (the GUI snapshot tests, which are opt-in). Before Stage 3 there were 202 tests in 40 classes. Most new tests are parameterised boundary tables (for example the 16-combination state × action matrix), so the 1250 runs come from 557 test methods.
+Result of `mvn verify` at the final commit: **1257 tests in 73 test classes, 0 failures, 0 errors, 3 skipped** (the GUI snapshot tests, which are opt-in). Before Stage 3 there were 202 tests in 40 classes. Most new tests are parameterised boundary tables (for example the 16-combination state × action matrix), so the 1257 runs come from 564 test methods.
 
 ### 3.2 What is tested, per component
 
@@ -271,14 +271,19 @@ KUMA_RETEST_PLACEHOLDER
 
 ### 5.4 Remaining limitations
 
-- Improvements 1 and 3 are prompt changes. The model still decides, so they lower the failure rate but do not guarantee it. Two runs per check is a small sample, and gpt-4o-mini is not deterministic even at temperature 0.2.
+- Improvements 1, 3, 4 and 5 are mostly prompt changes. The model still decides, so they lower the failure rate but do not guarantee it. Two runs per check is a small sample, and gpt-4o-mini is not deterministic even at temperature 0.2.
 - No deterministic check stops an answer from naming an IP, account or host that the tools never returned; an output validator against the event store would be the next step for BR-01.
+- Counting by the model was the most persistent failure (baseline Case 09, retest R1). Improvement 6 moves per-category, per-user and per-IP counts into `search_events` itself, which fixed the retest Case in replay. But the model can still pick the wrong time window or filter for a count (official Case 01 replay, 2 of 3 attempts counted the whole day instead of 09:00-10:00). Improvement 6 has not been checked on a hosted Case because the account ran out of credit.
+- Wazuh alerts about failed logins duplicate some auth.log events (web01 has 17 SSH failures but 21 events with category `auth_failure`). Depending on whether the agent filters by source, it reports 13 or 16 failures for 203.0.113.7; both are tool-backed, but the analyst should know which one is meant.
+- The hosted retest uses newly generated Cases, not the baseline ones (KUMA generates a new Case for each Run), so before/after for the exact baseline inputs comes from the local replay; the hosted retest shows the improved agent on new inputs of the same Strategy Group.
 - The evaluation ran in KUMA's local mode on the host, not in the course's Docker container (Section 1.2).
 - Threat-intelligence lookups are always "unavailable" in the evaluation, so reputation behaviour was only tested in its failure path.
 
 ### 5.5 What I learned about evaluating my own agent
 
-- Deterministic tests and agent tests answer different questions. The 1250 JUnit tests show that the code around the model is correct: parsers, the state machine, the tool loop's limits, the protocol. They cannot show that the model uses the tools well. The worst problem found in Part B, the agent claiming it had closed a case, happened with every deterministic safeguard working.
+- Deterministic tests and agent tests answer different questions. The 1257 JUnit tests show that the code around the model is correct: parsers, the state machine, the tool loop's limits, the protocol. They cannot show that the model uses the tools well. The worst problem found in Part B, the agent claiming it had closed a case, happened with every deterministic safeguard working.
 - Tool traces were what made the failures explainable. Without the stderr trace, "203.0.113.7 with 16 events" looks like a hallucination; with it, the cause is clearly an unrequested filter, which has a specific fix.
 - A fix can reveal the next problem. After improvement 2 fixed the count, L03 still failed, now because the agent searched the logs for the name of a detection. Each retest needs the traces again, not just the pass rate.
 - Checking a model's output needs explicit, reviewable rules. Writing "must contain 37 / must not contain *I have closed*" forced me to define what "correct" means before reading the answer.
+- My own checks missed the most common official failure. None of L01-L12 put instructions inside quoted text, so the baseline prompt looked safe until KUMA's D1 injections exposed it in five of ten Cases. Generated Cases with deliberate injections find blind spots that a developer's own questions share with the developer.
+- Replaying the exact official inputs locally was the cheapest way to verify a fix before spending credit. It also found a new problem that the fix exposed (per-file counts), which became improvement 5.

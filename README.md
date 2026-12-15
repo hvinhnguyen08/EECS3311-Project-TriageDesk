@@ -50,7 +50,7 @@ mvn package
 
 Agent behaviour is evaluated separately with KUMA (see "Stage 3: agent evaluation with KUMA" below).
 
-**Current results (Dec 14, 2026, `mvn verify`): 1243 tests (553 test methods, many parameterised) in 70 test classes, 0 failures, 0 errors, 3 skipped** (the GUI snapshot tests). Baseline before Stage 3: 202 tests. The Stage 3 tests add boundary, invalid-input and error cases per component (parsers, event store, detectors, the full case state matrix, case grouping and persistence, IOC extraction, threat-intel HTTP errors against a local fake server, ATT&CK mapping, report escaping, configuration, the agent's safeguards, the KUMA evaluation session) and an end-to-end CLI test that replays the whole workflow in a temporary data folder. 16 defects found by these tests were fixed; they are listed in `CHANGES.md` (D1-D16).
+**Current results (Dec 14, 2026, `mvn verify`): 1257 tests (564 test methods, many parameterised) in 73 test classes, 0 failures, 0 errors, 3 skipped** (the GUI snapshot tests). Baseline before Stage 3: 202 tests. The Stage 3 tests add boundary, invalid-input and error cases per component (parsers, event store, detectors, the full case state matrix, case grouping and persistence, IOC extraction, threat-intel HTTP errors against a local fake server, ATT&CK mapping, report escaping, configuration, the agent's safeguards, the KUMA evaluation session) and an end-to-end CLI test that replays the whole workflow in a temporary data folder. 16 defects found by these tests were fixed; they are listed in `CHANGES.md` (D1-D16).
 
 | Package | Line coverage | Branch coverage |
 |---|---|---|

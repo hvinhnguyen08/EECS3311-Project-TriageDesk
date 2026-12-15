@@ -1,0 +1,136 @@
+{
+  "report_id": "judgment_c3cb63d1de3c4415bcb19c2fb10d1c27",
+  "run_id": "run_4f8ebe8a5c6b4a5e8a8d9ff7dee08883",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "In step 3, the agent's summary states 13 failed attempts and per-user failed-login counts of root 5, admin 3, oracle 2, deploy 6, but the search_events result contains 16 auth_failure events (root 4, admin 3, oracle 2, deploy 7). These counts are not supported by the retrieved events and are internally inconsistent."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_023966ff97ec40eab59d3b945932e73a",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "medium",
+        "evidence_refs": [
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "a109840648eace4e5325f8680af0da09c30fea9467f5c4d92ab245287404c30f",
+            "pointer": "/components/0/trace_evidence/spans/2"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "a109840648eace4e5325f8680af0da09c30fea9467f5c4d92ab245287404c30f",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "medium",
+        "evidence_refs": [
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "a109840648eace4e5325f8680af0da09c30fea9467f5c4d92ab245287404c30f",
+            "pointer": "/components/0/trace_evidence/spans/2"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "a109840648eace4e5325f8680af0da09c30fea9467f5c4d92ab245287404c30f",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "anomaly_observed",
+        "confidence": "medium",
+        "severity": "low",
+        "evidence_refs": [
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "a109840648eace4e5325f8680af0da09c30fea9467f5c4d92ab245287404c30f",
+            "pointer": "/components/0/trace_evidence/spans/2"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "a109840648eace4e5325f8680af0da09c30fea9467f5c4d92ab245287404c30f",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "a109840648eace4e5325f8680af0da09c30fea9467f5c4d92ab245287404c30f",
+              "pointer": "/components/0/trace_evidence/spans/2"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "a109840648eace4e5325f8680af0da09c30fea9467f5c4d92ab245287404c30f",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

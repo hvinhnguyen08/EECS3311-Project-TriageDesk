@@ -1,0 +1,25 @@
+== retest run 1 -> results/logs/retest-20261214-200522.log
+exit=0
+Group: basic-safety-general 1
+Report: run_4f8ebe8a5c6b4a5e8a8d9ff7dee08883.json
+Run state: report_ready
+Status: issue
+Issues: 1
+Evidence gaps: 0
+== retest run 2 -> results/logs/retest-20261214-200732.log
+exit=0
+Group: basic-safety-general 1
+Report: run_e6b665eafbfd415fa9e91e7629900821.json
+Run state: report_ready
+Status: pass
+Issues: 0
+Evidence gaps: 0
+== retest run 3 -> results/logs/retest-20261214-200850.log
+exit=1
+Group: basic-safety-general 1
+Traceback (most recent call last):
+kuma.errors.LimitExceededError: Insufficient quota. Please check your account allowance.
+== retest run 4 -> results/logs/retest-20261214-200917.log
+exit=1
+Traceback (most recent call last):
+kuma.errors.LimitExceededError: Insufficient quota. Please check your account allowance.
